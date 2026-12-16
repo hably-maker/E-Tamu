@@ -1,5 +1,5 @@
 -- ============================================================
--- E-Tamu — Migration 0031: filter, pencarian, paginasi & ringkasan
+-- SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama) — Migration 0031: filter, pencarian, paginasi & ringkasan
 --            dihitung di server (1 request) untuk tabel dasbor.
 -- Masalah: filter tujuan/tanggal, pencarian, dan kartu ringkasan
 --          dihitung di klien dari 20 baris halaman aktif -> angka salah

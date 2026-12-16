@@ -80,7 +80,7 @@ export default function SettingsTab({ settings, onChange, onSave, saving }) {
             Pengaturan Tampilan
           </h2>
           <p className="font-body-md text-body-md text-on-surface-variant">
-            Ubah foto background beranda, foto background halaman registrasi, dan logo E-Tamu.
+            Ubah foto background beranda, foto background halaman registrasi, dan logo SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama).
           </p>
         </div>
         <button
@@ -106,7 +106,7 @@ export default function SettingsTab({ settings, onChange, onSave, saving }) {
           previewClass="h-40"
         />
         <ImageField
-          label="Logo E-Tamu"
+          label="Logo SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama)"
           value={settings.logo_url}
           onUpload={(url) => onChange('logo_url', url)}
           previewClass="h-40"

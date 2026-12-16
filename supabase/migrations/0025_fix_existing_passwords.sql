@@ -1,5 +1,5 @@
 -- ============================================================
--- E-Tamu — Fix: reset password semua user yang dibuat via RPC lama
+-- SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama) — Fix: reset password semua user yang dibuat via RPC lama
 -- (Hash dari crypt() tanpa schema-qualified mungkin tidak kompatibel)
 -- Set password sementara: "ResetMe123!"
 -- Admin HARUS ganti setelah login.

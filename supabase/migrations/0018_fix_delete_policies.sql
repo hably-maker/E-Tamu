@@ -1,5 +1,5 @@
 -- ============================================================
--- E-Tamu — Pastikan policy DELETE untuk visits & visitors ada
+-- SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama) — Pastikan policy DELETE untuk visits & visitors ada
 -- ============================================================
 
 -- visits: hapus hanya admin

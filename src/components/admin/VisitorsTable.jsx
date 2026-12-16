@@ -93,7 +93,7 @@ export default function VisitorsTable({
           <tbody className="divide-y divide-outline-variant/50">
             {visits.length === 0 && (
               <tr>
-                <td colSpan={9} className="px-6 py-8 text-center text-on-surface-variant">
+                <td colSpan={8} className="px-6 py-8 text-center text-on-surface-variant">
                   {visitsLoading
                     ? 'Memuat data...'
                     : hasVisitFilter

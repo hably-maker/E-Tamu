@@ -1,5 +1,5 @@
 -- ============================================================
--- E-Tamu — Tambahkan trigger updated_at otomatis site_settings
+-- SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama) — Tambahkan trigger updated_at otomatis site_settings
 -- ============================================================
 
 create or replace function public.touch_updated_at()

@@ -1,5 +1,5 @@
 -- ============================================================
--- E-Tamu — Reset RLS policies untuk visitors & visits
+-- SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama) — Reset RLS policies untuk visitors & visits
 -- Jalankan di Supabase SQL Editor
 -- ============================================================
 

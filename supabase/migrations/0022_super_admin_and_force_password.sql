@@ -1,5 +1,5 @@
 -- ============================================================
--- E-Tamu — Super admin & force change password
+-- SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama) — Super admin & force change password
 -- ============================================================
 
 -- Tambah kolom is_super_admin & must_change_password di profiles

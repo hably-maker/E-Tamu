@@ -1,5 +1,5 @@
 -- ============================================================
--- E-Tamu — Reset data dummy (visits, visitors, activity_logs)
+-- SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama) — Reset data dummy (visits, visitors, activity_logs)
 -- Hanya menghapus data dummy tanpa merusak struktur tabel.
 -- ============================================================
 

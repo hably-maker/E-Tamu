@@ -1,5 +1,5 @@
 -- ============================================================
--- E-Tamu — Migration 0032: RPC log_activity
+-- SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama) — Migration 0032: RPC log_activity
 -- Masalah: logActivity dari frontend pakai anon key, tapi policy
 --          activity_logs.insert butuh is_admin() -> gagal (401/42501).
 -- Solusi: RPC SECURITY DEFINER yang insert ke activity_logs.
@@ -21,6 +21,10 @@ security definer
 set search_path = public
 as $$
 begin
+  if not public.is_admin() then
+    raise exception 'Hanya admin yang dapat mencatat aktivitas.';
+  end if;
+
   insert into public.activity_logs (
     admin_id,
     admin_name,

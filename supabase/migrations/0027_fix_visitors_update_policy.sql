@@ -1,5 +1,5 @@
 -- ============================================================
--- E-Tamu — Migration 0027: pastikan policy UPDATE visitors/visits ada
+-- SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama) — Migration 0027: pastikan policy UPDATE visitors/visits ada
 -- Masalah: policy "visitors_update_staff" sering tidak ada di database
 -- (hanya insert & select yang dibuat di 0001), sehingga admin tidak
 -- bisa menyimpan perubahan data pengunjung dari Dasbor.

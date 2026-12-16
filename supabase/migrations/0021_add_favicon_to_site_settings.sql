@@ -1,5 +1,5 @@
 -- ============================================================
--- E-Tamu — Migrasi 0021: tambahan kolom favicon_url
+-- SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama) — Migrasi 0021: tambahan kolom favicon_url
 -- Memungkinkan admin mengunggah icon browser tab dari panel
 -- pengaturan (site-assets bucket).
 -- ============================================================

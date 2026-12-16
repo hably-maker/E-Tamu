@@ -1,5 +1,5 @@
 -- ============================================================
--- E-Tamu — Diagnostik lengkap untuk tabel visitors & visits
+-- SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama) — Diagnostik lengkap untuk tabel visitors & visits
 -- Jalankan di Supabase SQL Editor
 -- ============================================================
 

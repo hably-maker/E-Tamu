@@ -1,5 +1,5 @@
 -- ============================================================
--- E-Tamu — Migrasi 0003: penyelarasan skema dengan form registrasi
+-- SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama) — Migrasi 0003: penyelarasan skema dengan form registrasi
 -- Form registrasi pengunjung (/pengunjung) memetakan ke:
 --   Nama Lengkap  -> visitors.full_name
 --   No. Telepon   -> visitors.phone

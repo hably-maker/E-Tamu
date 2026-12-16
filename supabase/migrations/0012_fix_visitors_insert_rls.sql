@@ -1,5 +1,5 @@
 -- ============================================================
--- E-Tamu — Pastikan policy INSERT publik untuk visitors & visits tetap ada
+-- SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama) — Pastikan policy INSERT publik untuk visitors & visits tetap ada
 -- ============================================================
 
 drop policy if exists "visitors_insert_public" on public.visitors;

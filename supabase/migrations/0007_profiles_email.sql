@@ -1,5 +1,5 @@
 -- ============================================================
--- E-Tamu — Tambahkan kolom email ke profiles + sinkronisasi
+-- SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama) — Tambahkan kolom email ke profiles + sinkronisasi
 -- ============================================================
 
 alter table public.profiles add column if not exists email text;

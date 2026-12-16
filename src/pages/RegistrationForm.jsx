@@ -384,7 +384,7 @@ export default function RegistrationForm() {
       <footer className="w-full py-6 px-6 md:px-8 flex flex-col md:flex-row justify-between items-center gap-md bg-inverse-surface border-t border-outline">
         <div className="flex flex-col gap-1 items-center md:items-start">
           <span className="font-headline-lg text-headline-lg text-on-primary">
-            E-Tamu
+            SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama)
           </span>
           <p className="font-body-md text-body-md text-surface-variant text-center md:text-left">
             © 2026 Sistem Buku Tamu Digital.

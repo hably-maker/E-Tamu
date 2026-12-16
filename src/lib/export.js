@@ -107,7 +107,7 @@ export async function exportPDF(visits, filename = 'data-kunjungan') {
   const rows = flattenVisits(visits)
   const doc = new jsPDF({ orientation: 'landscape' })
   doc.setFontSize(14)
-  doc.text('Laporan Data Kunjungan E-Tamu', 14, 14)
+  doc.text('Laporan Data Kunjungan SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama)', 14, 14)
   autoTable(doc, {
     startY: 20,
     head: [Object.keys(rows[0] || {})],

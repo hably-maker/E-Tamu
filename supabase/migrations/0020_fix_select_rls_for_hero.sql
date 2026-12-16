@@ -1,5 +1,5 @@
 -- ============================================================
--- E-Tamu — Izinkan SELECT publik untuk hitung pengunjung
+-- SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama) — Izinkan SELECT publik untuk hitung pengunjung
 -- Diperlukan agar hero section bisa menampilkan jumlah
 -- pengunjung hari ini tanpa login.
 -- ============================================================

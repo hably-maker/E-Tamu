@@ -1,5 +1,5 @@
 -- ============================================================
--- E-Tamu — Migrasi 0011: kolom sort_order di employees
+-- SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama) — Migrasi 0011: kolom sort_order di employees
 -- Mengatur urutan/hirarki pegawai secara manual (semakin kecil
 -- angkanya, semakin atas posisinya di daftar & rekomendasi).
 -- ============================================================

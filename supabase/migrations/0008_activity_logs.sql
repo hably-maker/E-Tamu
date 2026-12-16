@@ -1,5 +1,5 @@
 -- ============================================================
--- E-Tamu — Migrasi 0008: log aktivitas admin
+-- SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama) — Migrasi 0008: log aktivitas admin
 -- Mencatat siapa yang mengedit/menghapus data kunjungan.
 -- ============================================================
 

@@ -28,14 +28,14 @@ export default function AdminSidebar({
       <div className="p-6 flex flex-col gap-1">
         <div className="flex items-center gap-3">
           {logoUrl ? (
-            <img src={logoUrl} alt="E-Tamu" className="w-10 h-10 rounded-lg object-cover" />
+            <img src={logoUrl} alt="SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama)" className="w-10 h-10 rounded-lg object-cover" />
           ) : (
             <div className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center text-on-secondary">
               <Icon name="security" className="" />
             </div>
           )}
           <div>
-            <h1 className="font-headline-md text-headline-md font-bold text-on-surface">E-Tamu</h1>
+            <h1 className="font-headline-md text-headline-md font-bold text-on-surface">SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama)</h1>
             <p className="font-label-sm text-label-sm text-on-surface-variant opacity-70">
               Buku Tamu Digital
             </p>

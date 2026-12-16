@@ -1,5 +1,5 @@
 -- ============================================================
--- E-Tamu — Migration 0030: registrasi pengunjung jadi 1 RPC atomik
+-- SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama) — Migration 0030: registrasi pengunjung jadi 1 RPC atomik
 -- Masalah:
 --   1. insert visitors (RPC register_visitor) dan insert visits dilakukan
 --      terpisah dari klien -> jika langkah kedua gagal, data visitor yatim.

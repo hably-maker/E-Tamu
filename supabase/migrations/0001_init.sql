@@ -1,5 +1,5 @@
 -- ============================================================
--- E-Tamu — Skema database untuk beranda publik & admin internal
+-- SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama) — Skema database untuk beranda publik & admin internal
 -- Jalankan di Supabase SQL Editor (Dashboard > SQL > New query)
 -- ============================================================
 

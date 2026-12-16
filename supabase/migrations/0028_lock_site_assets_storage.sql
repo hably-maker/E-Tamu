@@ -1,5 +1,5 @@
 -- ============================================================
--- E-Tamu — Migration 0028: kunci policy Storage bucket "site-assets"
+-- SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama) — Migration 0028: kunci policy Storage bucket "site-assets"
 -- Masalah: policy di 0004_site_settings.sql (write/delete) tidak punya
 -- restriction role maupun cek admin, sehingga role "public" (anon)
 -- bisa meng-upload dan menghapus file logo/background/favicon.

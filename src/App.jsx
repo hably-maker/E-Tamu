@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect } from 'react'
-import { Routes, Route, useLocation } from 'react-router-dom'
+import { Routes, Route, useLocation, Link } from 'react-router-dom'
 import SiteNavBar from './components/SiteNavBar.jsx'
 import Hero from './components/Hero.jsx'
 import Footer from './components/Footer.jsx'
@@ -93,12 +93,12 @@ export default function App() {
                   <p className="font-body-md text-body-md text-on-surface-variant mb-6">
                     Alamat yang Anda buka tidak tersedia.
                   </p>
-                  <a
+                  <Link
                     to="/"
                     className="inline-block px-6 py-3 rounded-xl bg-secondary text-on-primary font-label-md text-label-md hover:opacity-90 transition-all"
                   >
                     Kembali ke Beranda
-                  </a>
+                  </Link>
                 </div>
               </main>
             }

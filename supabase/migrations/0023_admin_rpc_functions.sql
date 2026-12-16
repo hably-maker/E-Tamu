@@ -1,5 +1,5 @@
 -- ============================================================
--- E-Tamu — RPC untuk operasi admin user (bypass RLS via service role)
+-- SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama) — RPC untuk operasi admin user (bypass RLS via service role)
 -- Dipanggil dari frontend via supabase.rpc(...)
 -- ============================================================
 

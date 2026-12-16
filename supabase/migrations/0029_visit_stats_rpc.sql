@@ -1,5 +1,5 @@
 -- ============================================================
--- E-Tamu — Migration 0029: RPC agregasi kunjungan per hari
+-- SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama) — Migration 0029: RPC agregasi kunjungan per hari
 -- Menggantikan 19 query COUNT terpisah (harian/mingguan/bulanan) di
 -- dashboard dengan 1 request. Data dikembalikan per tanggal (dalam
 -- zona waktu lokal browser, lewat offset menit dari klien) supaya

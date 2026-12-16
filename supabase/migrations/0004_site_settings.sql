@@ -1,9 +1,9 @@
 -- ============================================================
--- E-Tamu — Migrasi 0004: pengaturan tampilan situs
+-- SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama) — Migrasi 0004: pengaturan tampilan situs
 -- Menyimpan konfigurasi yang bisa diubah dari dashboard admin:
 --   hero_bg_url     -> foto background beranda (/)
 --   form_bg_url     -> foto background page registrasi (/pengunjung)
---   logo_url        -> logo E-Tamu (navbar & sidebar)
+--   logo_url        -> logo SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama) (navbar & sidebar)
 --   ticker_items    -> (opsional) teks pengumuman dashboard TV
 -- ============================================================
 

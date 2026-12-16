@@ -1,5 +1,5 @@
 -- ============================================================
--- E-Tamu — Diagnostik & Reset RLS policies (eksplisit untuk anon + authenticated)
+-- SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama) — Diagnostik & Reset RLS policies (eksplisit untuk anon + authenticated)
 -- Jalankan di Supabase SQL Editor
 -- ============================================================
 

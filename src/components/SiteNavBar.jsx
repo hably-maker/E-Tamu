@@ -47,10 +47,10 @@ export default function SiteNavBar() {
             {settingsLoading ? (
               <div className="h-8 w-8 rounded bg-surface-container-high animate-pulse" />
             ) : settings.logo_url ? (
-              <img src={settings.logo_url} alt="E-Tamu" className="h-8 w-8 rounded object-cover" />
+              <img src={settings.logo_url} alt="SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama)" className="h-8 w-8 rounded object-cover" />
             ) : (
               <span className="font-headline-md text-headline-md font-bold text-on-surface">
-                E-Tamu
+                SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama)
               </span>
             )}
           </Link>
@@ -99,7 +99,7 @@ export default function SiteNavBar() {
             {settingsLoading ? (
               <div className="w-10 h-10 rounded-lg bg-surface-container-high animate-pulse" />
             ) : settings.logo_url ? (
-              <img src={settings.logo_url} alt="E-Tamu" className="w-10 h-10 rounded-lg object-cover" />
+              <img src={settings.logo_url} alt="SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama)" className="w-10 h-10 rounded-lg object-cover" />
             ) : (
               <div className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center text-on-secondary">
                 <Icon name="security" className="" />
@@ -107,7 +107,7 @@ export default function SiteNavBar() {
             )}
             <div>
               <h1 className="font-headline-md text-headline-md font-bold text-on-surface">
-                E-Tamu
+                SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama)
               </h1>
                 <p className="font-label-sm text-label-sm text-on-surface-variant opacity-70">
                   Buku Tamu Digital

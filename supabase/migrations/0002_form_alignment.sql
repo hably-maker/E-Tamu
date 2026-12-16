@@ -1,5 +1,5 @@
 -- ============================================================
--- E-Tamu — Migrasi 0002: sesuaikan skema dengan formulir
+-- SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama) — Migrasi 0002: sesuaikan skema dengan formulir
 -- registrasi pengunjung (design/formulir_registrasi_pengunjung)
 -- ============================================================
 

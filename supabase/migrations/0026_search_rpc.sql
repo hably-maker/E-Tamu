@@ -48,6 +48,7 @@ as $$
     left join employees e on e.id = v.employee_id
     cross join q
     where q.tsq is not null
+      and public.is_admin()
       and to_tsvector('indonesian', concat_ws(' ', vt.full_name, vt.organization, vt.phone, e.full_name, e.position, e.rank)) @@ q.tsq
       and p_tab = 'dasbor'
   ),
@@ -71,6 +72,7 @@ as $$
     from employees e
     cross join q
     where q.tsq is not null
+      and public.is_admin()
       and to_tsvector('indonesian', concat_ws(' ', e.full_name, e.rank, e.position)) @@ q.tsq
       and p_tab = 'pegawai'
   ),
@@ -95,6 +97,7 @@ as $$
     from profiles p
     cross join q
     where q.tsq is not null
+      and public.is_admin()
       and p.role in ('admin', 'staff')
       and to_tsvector('indonesian', concat_ws(' ', p.full_name, p.email, p.role)) @@ q.tsq
       and p_tab = 'admin'
@@ -123,6 +126,7 @@ as $$
     from activity_logs l
     cross join q
     where q.tsq is not null
+      and public.is_admin()
       and to_tsvector('indonesian', concat_ws(' ', l.admin_name, l.action, l.target_name, l.detail)) @@ q.tsq
       and p_tab = 'log'
   )

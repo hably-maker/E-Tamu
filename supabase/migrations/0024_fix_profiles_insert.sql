@@ -1,5 +1,5 @@
 -- ============================================================
--- E-Tamu — Fix: pastikan profile dibuat untuk user yang dibuat via RPC
+-- SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama) — Fix: pastikan profile dibuat untuk user yang dibuat via RPC
 -- Migration ini hanya untuk user yang sudah ada tapi belum punya profile
 -- atau punya profile dengan role salah.
 -- ============================================================

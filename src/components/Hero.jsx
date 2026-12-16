@@ -88,7 +88,7 @@ export default function Hero() {
           </div>
           <h1 className="font-headline-xl text-headline-xl text-on-surface mb-6 leading-tight">
             Selamat Datang di <br />
-            <span className="text-secondary">E-Tamu Pengadilan Militer Utama</span>
+            <span className="text-secondary">SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama)</span>
           </h1>
           <p className="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-xl">
             Pengisian buku tamu secara digital untuk seluruh pengunjung yang

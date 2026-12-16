@@ -1,5 +1,5 @@
 -- ============================================================
--- E-Tamu — Function untuk registrasi visitor (bypass RLS SELECT)
+-- SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama) — Function untuk registrasi visitor (bypass RLS SELECT)
 -- ============================================================
 
 create or replace function public.register_visitor(p_full_name text, p_phone text)

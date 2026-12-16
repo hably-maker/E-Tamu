@@ -1,4 +1,4 @@
-# E-Tamu
+# SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama)
 
 Sistem Buku Tamu Digital untuk Pengadilan Militer Utama. Aplikasi ini menyediakan registrasi pengunjung berbasis web, panel administrasi lengkap, dan tampilan layar TV untuk monitoring real-time di resepsionis.
 
@@ -90,7 +90,7 @@ Autentikasi berbasis Supabase Auth dengan role `admin` dan `staff`. Super Admin 
 1. **Clone repositori**
    ```bash
    git clone <repository-url>
-   cd E-Tamu
+   cd SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama)
    ```
 
 2. **Install dependensi**
@@ -106,8 +106,8 @@ Autentikasi berbasis Supabase Auth dengan role `admin` dan `staff`. Super Admin 
    ```
 
 4. **Setup Database (Supabase)**
-     - Jalankan migrasi di folder `supabase/migrations/` berurutan (0001_init.sql sampai 0031_admin_visits_page_rpc.sql)
-     - Sudah pernah sampai 0026? Cukup jalankan sekali file gabungan `supabase/pending_0028-0031.sql` (gabungan 0028–0031, idempotent)
+     - Jalankan migrasi di folder `supabase/migrations/` berurutan (0001_init.sql sampai 0032_log_activity_rpc.sql)
+     - Sudah pernah sampai 0026? Cukup jalankan file gabungan yang relevan, lalu pastikan 0032_log_activity_rpc.sql juga diterapkan (idempotent)
      - Jika fitur Edit Data Kunjungan gagal disimpan dengan pesan `row-level security`, jalankan ulang `0027_fix_visitors_update_policy.sql` (script aman diulang)
      - `0028_lock_site_assets_storage.sql` wajib: tanpa itu siapa pun bisa mengunggah/menghapus aset (logo, background, favicon)
      - `0029_visit_stats_rpc.sql` wajib: tanpa itu grafik dasbor kosong
@@ -143,7 +143,7 @@ Autentikasi berbasis Supabase Auth dengan role `admin` dan `staff`. Super Admin 
 ## Struktur Folder
 
 ```
-E-Tamu/
+SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama)/
 ├── public/
 │   └── favicon.svg
 ├── src/
@@ -188,7 +188,7 @@ E-Tamu/
 ├── supabase/
 │   ├── functions/
 │   │   └── invite-admin/           # Edge Function invite admin (opsional)
-│   └── migrations/                 # 31 file migrasi SQL (0001_init.sql sampai 0031_admin_visits_page_rpc.sql)
+│   └── migrations/                 # 32 file migrasi SQL (0001_init.sql sampai 0032_log_activity_rpc.sql)
 ├── .env                            # Environment variables (tidak di-commit)
 ├── .gitignore
 ├── index.html
