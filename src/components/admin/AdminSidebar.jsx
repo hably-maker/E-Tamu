@@ -39,9 +39,6 @@ export default function AdminSidebar({
             <p className="text-[10px] text-on-surface-variant leading-snug mt-0.5 max-w-[200px]">
               Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama
             </p>
-            <p className="font-label-sm text-label-sm text-on-surface-variant opacity-70 mt-1">
-              Buku Tamu Digital
-            </p>
           </div>
           <button
             onClick={() => setSidebarOpen(false)}
