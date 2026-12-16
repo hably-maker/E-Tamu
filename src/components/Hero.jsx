@@ -87,17 +87,11 @@ export default function Hero() {
             </div>
           </div>
           <h1 className="font-headline-xl text-headline-xl text-on-surface mb-6 leading-tight">
-            Selamat Datang di <br />
-            <span className="text-secondary block">SIKATAMA</span>
-            <span className="block font-body-md text-body-md md:text-body-lg font-normal text-on-surface-variant mt-2">
-              Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama
-            </span>
+            Selamat Datang di{' '}
+            <span className="text-secondary">SIKATAMA</span>
           </h1>
           <p className="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-xl">
-            Pengisian buku tamu secara digital untuk seluruh pengunjung yang
-            datang ke Pengadilan Militer Utama. Sistem ini memudahkan pencatatan,
-            pemantauan, dan pelacakan kehadiran tamu secara tertib, cepat, dan
-            aman guna mendukung ketertiban serta keamanan lingkungan perkantoran.
+            <span className="font-semibold text-on-surface">SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama)</span> merupakan sistem buku tamu digital yang dirancang untuk mendukung layanan penerimaan pengunjung di Pengadilan Militer Utama. Melalui pencatatan yang terstruktur, pemantauan kunjungan secara real-time, serta alur yang sederhana dan aman, SIKATAMA membantu menciptakan proses kedatangan yang tertib, transparan, dan efisien bagi tamu maupun petugas.
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
             <Link
