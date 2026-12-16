@@ -34,8 +34,9 @@ export default function AdminLogin() {
           </div>
           <div>
             <h1 className="font-headline-md text-headline-md text-on-surface">Login Admin</h1>
-            <p className="font-label-sm text-label-sm text-on-surface-variant">
-              Akses panel internal SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama)
+            <p className="font-label-sm text-label-sm text-on-surface-variant leading-snug">
+              Akses panel internal <span className="font-semibold text-on-surface">SIKATAMA</span><br/>
+              <span className="text-[11px]">Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama</span>
             </p>
           </div>
         </div>

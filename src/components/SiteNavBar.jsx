@@ -47,11 +47,14 @@ export default function SiteNavBar() {
             {settingsLoading ? (
               <div className="h-8 w-8 rounded bg-surface-container-high animate-pulse" />
             ) : settings.logo_url ? (
-              <img src={settings.logo_url} alt="SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama)" className="h-8 w-8 rounded object-cover" />
+              <img src={settings.logo_url} alt="SIKATAMA" className="h-8 w-8 rounded object-cover" />
             ) : (
-              <span className="font-headline-md text-headline-md font-bold text-on-surface">
-                SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama)
-              </span>
+              <div className="flex flex-col leading-tight">
+                <span className="font-headline-md text-headline-md font-bold text-on-surface">SIKATAMA</span>
+                <span className="text-[10px] md:text-xs text-on-surface-variant leading-snug max-w-[280px]">
+                  Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama
+                </span>
+              </div>
             )}
           </Link>
           <nav className="hidden md:flex gap-6">
@@ -99,19 +102,22 @@ export default function SiteNavBar() {
             {settingsLoading ? (
               <div className="w-10 h-10 rounded-lg bg-surface-container-high animate-pulse" />
             ) : settings.logo_url ? (
-              <img src={settings.logo_url} alt="SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama)" className="w-10 h-10 rounded-lg object-cover" />
+              <img src={settings.logo_url} alt="SIKATAMA" className="w-10 h-10 rounded-lg object-cover" />
             ) : (
               <div className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center text-on-secondary">
                 <Icon name="security" className="" />
               </div>
             )}
             <div>
-              <h1 className="font-headline-md text-headline-md font-bold text-on-surface">
-                SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama)
+              <h1 className="font-headline-md text-headline-md font-bold text-on-surface leading-tight">
+                SIKATAMA
               </h1>
-                <p className="font-label-sm text-label-sm text-on-surface-variant opacity-70">
-                  Buku Tamu Digital
-                </p>
+              <p className="text-[10px] text-on-surface-variant leading-snug mt-0.5 max-w-[200px]">
+                Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama
+              </p>
+              <p className="font-label-sm text-label-sm text-on-surface-variant opacity-70 mt-1">
+                Buku Tamu Digital
+              </p>
             </div>
             <button
               onClick={() => setSidebarOpen(false)}

@@ -7,7 +7,7 @@ const TICKER_ITEMS = [
   { icon: 'campaign', text: 'Selamat datang di Corporate Plaza. Semua pengunjung wajib menunjukkan tanda pengenal yang berlaku.' },
   { icon: 'schedule', text: 'Jam Operasional: Sen-Jum 08:00 - 18:00. Akses akhir pekan hanya dengan izin khusus.' },
   { icon: 'coffee', text: 'Refreshment tersedia gratis di ruang tunggu Lobby Utara.' },
-  { icon: 'wifi', text: 'Wi-Fi Tamu: SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama)_Guest | Kata Sandi: akses2024' }
+  { icon: 'wifi', text: 'Wi-Fi Tamu: SIKATAMA_Guest | Kata Sandi: akses2024' }
 ]
 
 function initialOf(name = '?') {
@@ -107,8 +107,11 @@ export default function TvDisplay() {
             <Icon name="security" className="text-on-secondary text-5xl" />
           </div>
           <div>
-            <h1 className="font-headline-xl text-headline-xl text-on-primary tracking-tighter">SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama)</h1>
-            <p className="font-label-md text-label-md text-secondary tracking-widest uppercase opacity-80">
+            <h1 className="font-headline-xl text-headline-xl text-on-primary tracking-tighter">SIKATAMA</h1>
+            <p className="text-sm text-on-primary-container/80 mt-1 max-w-2xl leading-snug">
+              Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama
+            </p>
+            <p className="font-label-md text-label-md text-secondary tracking-widest uppercase opacity-80 mt-1">
               Sistem Keamanan Perusahaan
             </p>
           </div>
