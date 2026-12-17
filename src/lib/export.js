@@ -53,7 +53,11 @@ export async function exportExcel(visits, filename = 'data-kunjungan') {
   const wb = new ExcelJS.Workbook()
   const ws = wb.addWorksheet('Kunjungan')
 
-  ws.columns = headers.map((h) => ({ header: h, key: h, width: Math.min(Math.max(String(h).length + 4, 12), 60) }))
+  ws.columns = headers.map((h) => ({
+    header: h,
+    key: h,
+    width: h === 'No' ? 6 : Math.min(Math.max(String(h).length + 4, 12), 60)
+  }))
   ws.views = [{ state: 'frozen', ySplit: 1 }]
 
   const headerRow = ws.getRow(1)
@@ -83,6 +87,10 @@ export async function exportExcel(visits, filename = 'data-kunjungan') {
 
   if (headers.length > 0) {
     headers.forEach((h, i) => {
+      if (h === 'No') {
+        ws.getColumn(i + 1).width = 6
+        return
+      }
       let maxLen = String(h).length
       rows.forEach((row) => {
         const val = row[h] == null ? '' : String(row[h])
