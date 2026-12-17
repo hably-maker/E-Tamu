@@ -51,28 +51,35 @@ export async function exportExcel(visits, filename = 'data-kunjungan') {
 
   const wb = new ExcelJS.Workbook()
   const ws = wb.addWorksheet('Kunjungan')
-  ws.columns = headers.map((h) => ({ header: h, key: h, width: String(h).length + 2 }))
+
+  ws.columns = headers.map((h) => ({ header: h, key: h, width: Math.min(Math.max(String(h).length + 4, 12), 60) }))
+  ws.views = [{ state: 'frozen', ySplit: 1 }]
 
   const headerRow = ws.getRow(1)
   headers.forEach((h, i) => {
     const cell = headerRow.getCell(i + 1)
     cell.value = h
-    cell.font = { bold: true }
-    cell.alignment = { horizontal: 'center', vertical: 'middle' }
+    cell.font = { bold: true, color: { argb: 'FFFFFFFF' } }
+    cell.fill = {
+      type: 'pattern',
+      pattern: 'solid',
+      fgColor: { argb: 'FF006A61' }
+    }
+    cell.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true }
     cell.border = thinBorder()
   })
   headerRow.commit()
+  ws.getRow(1).height = 28
 
   rows.forEach((row) => {
     const added = ws.addRow(headers.map((h) => row[h] ?? ''))
     added.eachCell((cell) => {
-      cell.alignment = { vertical: 'middle', wrapText: true }
+      cell.alignment = { vertical: 'top', wrapText: true }
       cell.border = thinBorder()
     })
     added.commit()
   })
 
-  // Auto-fit column width berdasarkan teks terpanjang (header + data) +2 padding
   if (headers.length > 0) {
     headers.forEach((h, i) => {
       let maxLen = String(h).length
@@ -81,8 +88,12 @@ export async function exportExcel(visits, filename = 'data-kunjungan') {
         if (val.length > maxLen) maxLen = val.length
       })
       const col = ws.getColumn(i + 1)
-      col.width = maxLen + 2
+      col.width = Math.min(Math.max(maxLen + 4, 12), 60)
     })
+    ws.autoFilter = {
+      from: { row: 1, column: 1 },
+      to: { row: 1, column: headers.length }
+    }
   }
 
   const buffer = await wb.xlsx.writeBuffer()
