@@ -272,10 +272,12 @@ export default function AdminDashboard() {
       const { error } = await supabase
         .from('site_settings')
         .update({
-           hero_bg_url: settingsLocal.hero_bg_url || null,
+          hero_bg_url: settingsLocal.hero_bg_url || null,
           form_bg_url: settingsLocal.form_bg_url || null,
           logo_url: settingsLocal.logo_url || null,
-          favicon_url: settingsLocal.favicon_url || null
+          favicon_url: settingsLocal.favicon_url || null,
+          hero_bg_pos: settingsLocal.hero_bg_pos || '50% 50%',
+          form_bg_pos: settingsLocal.form_bg_pos || '50% 50%'
         })
         .eq('id', 1)
       if (error) throw error

@@ -6,7 +6,9 @@ const DEFAULTS = {
   form_bg_url: '',
   logo_url: '',
   favicon_url: '',
-  ticker_items: []
+  ticker_items: [],
+  hero_bg_pos: '50% 50%',
+  form_bg_pos: '50% 50%'
 }
 
 const SiteSettingsContext = createContext(null)

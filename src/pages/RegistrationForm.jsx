@@ -150,6 +150,7 @@ export default function RegistrationForm() {
                 <img
                   alt="Lobi korporat profesional"
                   className="absolute inset-0 w-full h-full object-cover"
+                  style={{ objectPosition: settings.form_bg_pos === 'top' ? '50% 0%' : settings.form_bg_pos === 'bottom' ? '50% 100%' : (settings.form_bg_pos === 'center' || !settings.form_bg_pos ? '50% 50%' : settings.form_bg_pos) }}
                   src={settings.form_bg_url || 'https://lh3.googleusercontent.com/aida-public/AB6AXuADZ3rpZT5KecUPyHDx8h8WQ7yF1BTl-sGwOzPq0zsq66uQ4nNUbMR3o7bs6NLtJhoGj4q6eSWEBXGt76FkKUNbPb1x96TEu1LB8OzSTkHO-DP7XNEEbxIrFZNuwdy0_kGJO08Fm7rTBFRvaTatID3XVlhGP45a3FUdaAovkyJNPnfCTdvyRnEcRW4VqwloYpnf5Hf9L0UypOrCSbje44GVX5XX9JnUZKQSBK5rMdL951hLiD83eCY-NGBoII0jVZ6JAeQrrInnB1M'}
                 />
               )}

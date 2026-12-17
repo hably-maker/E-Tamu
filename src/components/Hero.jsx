@@ -59,10 +59,10 @@ export default function Hero() {
     <section className="relative min-h-[921px] flex items-center overflow-hidden bg-primary-container">
       <div className="absolute inset-0 z-0">
         <div
-          className={`w-full h-full bg-cover bg-center brightness-75 transition-opacity duration-500 ${
+          className={`w-full h-full bg-cover brightness-75 transition-opacity duration-500 ${
             loading ? 'opacity-0' : 'opacity-100'
           }`}
-          style={{ backgroundImage: `url('${bg}')` }}
+          style={{ backgroundImage: `url('${bg}')`, backgroundPosition: settings.hero_bg_pos === 'top' ? '50% 0%' : settings.hero_bg_pos === 'bottom' ? '50% 100%' : (settings.hero_bg_pos === 'center' || !settings.hero_bg_pos ? '50% 50%' : settings.hero_bg_pos) }}
         />
       </div>
       <div className="container mx-auto px-margin-mobile md:px-margin-desktop relative z-10 flex justify-end">
