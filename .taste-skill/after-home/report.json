@@ -1,0 +1,1566 @@
+{
+ "url": "http://127.0.0.1:5173/",
+ "at": "2026-12-16T09:29:39.784Z",
+ "allow": [],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 3,
+   "filled": [
+    1,
+    1,
+    1
+   ],
+   "motion": {
+    "elements": 11,
+    "css": 5,
+    "transitions": 6,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 2386,
+     "screens": 2.7,
+     "words": 149,
+     "img": 6,
+     "video": 0,
+     "canvas": 0,
+     "svg": 0,
+     "sections": 2,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 4,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "AB6AXuADZ3rpZT5KecUPyHDx8h8WQ7yF1BTl-sGwOzPq0zsq",
+      "AB6AXuADZ3rpZT5KecUPyHDx8h8WQ7yF1BTl-sGwOzPq0zsq",
+      "AB6AXuADZ3rpZT5KecUPyHDx8h8WQ7yF1BTl-sGwOzPq0zsq",
+      "AB6AXuADZ3rpZT5KecUPyHDx8h8WQ7yF1BTl-sGwOzPq0zsq"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Selamat Datang di SIKATAMA",
+     "words": 4,
+     "chars": 26,
+     "lines": 2,
+     "size": 140,
+     "vw": 9.7,
+     "font": "Inter",
+     "weight": 800,
+     "tracking": -0.045,
+     "leading": 0.92,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.91,
+     "top": 120,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Selamat Datang di SIKATAMA",
+     "words": 4,
+     "lines": 2,
+     "size": 140,
+     "font": "Inter"
+    },
+    "headings": [
+     {
+      "text": "Selamat Datang di SIKATAMA",
+      "words": 4,
+      "chars": 26,
+      "lines": 2,
+      "size": 140,
+      "vw": 9.7,
+      "font": "Inter",
+      "weight": 800,
+      "tracking": -0.045,
+      "leading": 0.92,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.91,
+      "top": 120,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Setiap kedatangan tercatat. Setiap kunjungan terpantau.",
+      "words": 6,
+      "chars": 55,
+      "lines": 2,
+      "size": 40,
+      "vw": 2.8,
+      "font": "Inter",
+      "weight": 600,
+      "tracking": -0.01,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.53,
+      "top": 980,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "SIKATAMA",
+      "words": 1,
+      "chars": 8,
+      "lines": 1,
+      "size": 216,
+      "vw": 15,
+      "font": "Inter",
+      "weight": 800,
+      "tracking": -0.05,
+      "leading": 0.8,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.89,
+      "top": 2150,
+      "tag": "div",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 3,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 0,
+     "medianWords": 6,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Inter",
+       "share": 0.98,
+       "mono": false
+      },
+      {
+       "family": "Material Symbols Outlined",
+       "share": 0.02,
+       "mono": true
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      13,
+      14,
+      15,
+      16,
+      18,
+      24,
+      40,
+      140,
+      216
+     ],
+     "sizeCount": 9,
+     "notLoaded": [],
+     "body": {
+      "font": "Inter",
+      "size": 18,
+      "leading": 1.56,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 11.2
+     },
+     "measureChars": 75,
+     "max": {
+      "size": 216,
+      "vw": 15,
+      "font": "Inter",
+      "text": "SIKATAMA"
+     },
+     "monoShare": 0.02,
+     "monoProseShare": 0.02,
+     "monoFamilies": [
+      "Material Symbols Outlined"
+     ],
+     "monoSamples": [
+      "login",
+      "arrow_forward"
+     ],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.01,
+     "centerShare": 0,
+     "smallText": 0
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#f9fbfc",
+     "bodyBgHsl": {
+      "h": 200,
+      "s": 0.33,
+      "l": 0.98
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#f8f9ff",
+       "top": 0,
+       "hsl": {
+        "h": 231,
+        "s": 1,
+        "l": 0.99
+       }
+      },
+      {
+       "color": "#131b2e",
+       "top": 64,
+       "hsl": {
+        "h": 222,
+        "s": 0.42,
+        "l": 0.13
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#c7d2e0",
+       "share": 0.6
+      },
+      {
+       "color": "#45464d",
+       "share": 0.16
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.15
+      },
+      {
+       "color": "#0b1c30",
+       "share": 0.05
+      },
+      {
+       "color": "#131b2e",
+       "share": 0.03
+      }
+     ],
+     "button": {
+      "bg": "#006a61",
+      "hsl": {
+       "h": 175,
+       "s": 1,
+       "l": 0.21
+      },
+      "fg": "#ffffff"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 2,
+     "inHero": 2,
+     "radius": 8,
+     "height": 40,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "login Login Admin",
+      "Daftar Kunjungan arrow_forward"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 0,
+     "roundedMedia": 4,
+     "mediaRadius": 12,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 4,
+     "fixed": true,
+     "height": 64,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "inter",
+     "material symbols outlined"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "pageH": 2386,
+    "margins": {
+     "left": 64,
+     "right": 80
+    },
+    "sections": [
+     {
+      "sel": "section.relative.flex",
+      "tag": "section",
+      "top": 64,
+      "height": 836,
+      "words": 85,
+      "media": 0,
+      "middle": 12,
+      "heading": {
+       "text": "Selamat Datang di",
+       "size": 140,
+       "tag": "h1"
+      },
+      "left": 64,
+      "right": 88,
+      "textLeft": 64,
+      "textRight": 88,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.bg-surface.px-margin-mobile",
+      "tag": "section",
+      "top": 900,
+      "height": 1019,
+      "words": 31,
+      "media": 4,
+      "middle": 0,
+      "heading": {
+       "text": "Setiap kedatangan tercatat. Setiap kunjungan terpa",
+       "size": 40,
+       "tag": "h2"
+      },
+      "left": 80,
+      "right": 80,
+      "textLeft": 80,
+      "textRight": 412,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer.w-full.bg-primary-container",
+      "tag": "footer",
+      "top": 1919,
+      "height": 467,
+      "words": 49,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "SIKATAMA",
+       "size": 216,
+       "tag": "div"
+      },
+      "left": 80,
+      "right": 80,
+      "textLeft": 80,
+      "textRight": 80,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Selamat Datang di SIKATAMA",
+      "size": 140,
+      "top": 120,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 64,
+      "n": 4
+     },
+     {
+      "x": 80,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 5,
+    "bodySize": 18,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0.24,
+    "voidBox": {
+     "x": 780,
+     "y": 300,
+     "w": 660,
+     "h": 480
+    }
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "height": 1024,
+   "load": "load",
+   "screens": 3,
+   "filled": [
+    1,
+    1,
+    1
+   ],
+   "motion": {
+    "elements": 12,
+    "css": 6,
+    "transitions": 6,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "page": {
+     "height": 2489,
+     "screens": 2.4,
+     "words": 167,
+     "img": 6,
+     "video": 0,
+     "canvas": 0,
+     "svg": 0,
+     "sections": 2,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 4,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "AB6AXuADZ3rpZT5KecUPyHDx8h8WQ7yF1BTl-sGwOzPq0zsq",
+      "AB6AXuADZ3rpZT5KecUPyHDx8h8WQ7yF1BTl-sGwOzPq0zsq",
+      "AB6AXuADZ3rpZT5KecUPyHDx8h8WQ7yF1BTl-sGwOzPq0zsq",
+      "AB6AXuADZ3rpZT5KecUPyHDx8h8WQ7yF1BTl-sGwOzPq0zsq"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Selamat Datang di SIKATAMA",
+     "words": 4,
+     "chars": 26,
+     "lines": 2,
+     "size": 76.8,
+     "vw": 10,
+     "font": "Inter",
+     "weight": 800,
+     "tracking": -0.045,
+     "leading": 0.92,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.83,
+     "top": 120,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Selamat Datang di SIKATAMA",
+     "words": 4,
+     "lines": 2,
+     "size": 76.8,
+     "font": "Inter"
+    },
+    "headings": [
+     {
+      "text": "Selamat Datang di SIKATAMA",
+      "words": 4,
+      "chars": 26,
+      "lines": 2,
+      "size": 76.8,
+      "vw": 10,
+      "font": "Inter",
+      "weight": 800,
+      "tracking": -0.045,
+      "leading": 0.92,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.83,
+      "top": 120,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Setiap kedatangan tercatat. Setiap kunjungan terpantau.",
+      "words": 6,
+      "chars": 55,
+      "lines": 2,
+      "size": 40,
+      "vw": 5.2,
+      "font": "Inter",
+      "weight": 600,
+      "tracking": -0.01,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.83,
+      "top": 1104,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "SIKATAMA",
+      "words": 1,
+      "chars": 8,
+      "lines": 1,
+      "size": 115.2,
+      "vw": 15,
+      "font": "Inter",
+      "weight": 800,
+      "tracking": -0.05,
+      "leading": 0.8,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.83,
+      "top": 2334,
+      "tag": "div",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 3,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 0,
+     "medianWords": 6,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Inter",
+       "share": 0.97,
+       "mono": false
+      },
+      {
+       "family": "Material Symbols Outlined",
+       "share": 0.03,
+       "mono": true
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      13,
+      14,
+      15,
+      16,
+      18,
+      24,
+      40,
+      77,
+      115
+     ],
+     "sizeCount": 9,
+     "notLoaded": [],
+     "body": {
+      "font": "Inter",
+      "size": 18,
+      "leading": 1.56,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 11.2
+     },
+     "measureChars": 71,
+     "max": {
+      "size": 115.2,
+      "vw": 15,
+      "font": "Inter",
+      "text": "SIKATAMA"
+     },
+     "monoShare": 0.03,
+     "monoProseShare": 0.03,
+     "monoFamilies": [
+      "Material Symbols Outlined"
+     ],
+     "monoSamples": [
+      "login",
+      "close",
+      "home",
+      "person",
+      "login",
+      "arrow_forward"
+     ],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.02,
+     "centerShare": 0,
+     "smallText": 0
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#f9fbfc",
+     "bodyBgHsl": {
+      "h": 200,
+      "s": 0.33,
+      "l": 0.98
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#f8f9ff",
+       "top": 0,
+       "hsl": {
+        "h": 231,
+        "s": 1,
+        "l": 0.99
+       }
+      },
+      {
+       "color": "#ffffff",
+       "top": 0,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      },
+      {
+       "color": "#131b2e",
+       "top": 64,
+       "hsl": {
+        "h": 222,
+        "s": 0.42,
+        "l": 0.13
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#c7d2e0",
+       "share": 0.54
+      },
+      {
+       "color": "#45464d",
+       "share": 0.22
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.15
+      },
+      {
+       "color": "#0b1c30",
+       "share": 0.05
+      },
+      {
+       "color": "#131b2e",
+       "share": 0.02
+      }
+     ],
+     "button": {
+      "bg": "#006a61",
+      "hsl": {
+       "h": 175,
+       "s": 1,
+       "l": 0.21
+      },
+      "fg": "#ffffff"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 4,
+     "inHero": 4,
+     "radius": 8,
+     "height": 48,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "login Login Admin",
+      "home Beranda",
+      "login Login Admin",
+      "Daftar Kunjungan arrow_forward"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 0,
+     "roundedMedia": 4,
+     "mediaRadius": 12,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 4,
+     "fixed": true,
+     "height": 64,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "inter",
+     "material symbols outlined"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "pageH": 2489,
+    "margins": {
+     "left": 64,
+     "right": 64
+    },
+    "sections": [
+     {
+      "sel": "section.relative.flex",
+      "tag": "section",
+      "top": 64,
+      "height": 960,
+      "words": 85,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Selamat Datang di",
+       "size": 77,
+       "tag": "h1"
+      },
+      "left": 64,
+      "right": 65,
+      "textLeft": 64,
+      "textRight": 65,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.bg-surface.px-margin-mobile",
+      "tag": "section",
+      "top": 1024,
+      "height": 1019,
+      "words": 31,
+      "media": 4,
+      "middle": 0,
+      "heading": {
+       "text": "Setiap kedatangan tercatat. Setiap kunjungan terpa",
+       "size": 40,
+       "tag": "h2"
+      },
+      "left": 64,
+      "right": 64,
+      "textLeft": 64,
+      "textRight": 76,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer.w-full.bg-primary-container",
+      "tag": "footer",
+      "top": 2043,
+      "height": 446,
+      "words": 49,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "SIKATAMA",
+       "size": 115,
+       "tag": "div"
+      },
+      "left": 64,
+      "right": 64,
+      "textLeft": 64,
+      "textRight": 64,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [
+     {
+      "top": 496,
+      "height": 416
+     }
+    ],
+    "h1s": [
+     {
+      "text": "Selamat Datang di SIKATAMA",
+      "size": 77,
+      "top": 120,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 64,
+      "n": 5
+     }
+    ],
+    "leftBlocks": 5,
+    "bodySize": 18,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 4,
+   "filled": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "motion": {
+    "elements": 12,
+    "css": 6,
+    "transitions": 6,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 2958,
+     "screens": 3.5,
+     "words": 164,
+     "img": 6,
+     "video": 0,
+     "canvas": 0,
+     "svg": 0,
+     "sections": 2,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 4,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "AB6AXuADZ3rpZT5KecUPyHDx8h8WQ7yF1BTl-sGwOzPq0zsq",
+      "AB6AXuADZ3rpZT5KecUPyHDx8h8WQ7yF1BTl-sGwOzPq0zsq",
+      "AB6AXuADZ3rpZT5KecUPyHDx8h8WQ7yF1BTl-sGwOzPq0zsq",
+      "AB6AXuADZ3rpZT5KecUPyHDx8h8WQ7yF1BTl-sGwOzPq0zsq"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Selamat Datang di SIKATAMA",
+     "words": 4,
+     "chars": 26,
+     "lines": 2,
+     "size": 40,
+     "vw": 10.3,
+     "font": "Inter",
+     "weight": 800,
+     "tracking": -0.045,
+     "leading": 0.92,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.92,
+     "top": 104,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Selamat Datang di SIKATAMA",
+     "words": 4,
+     "lines": 2,
+     "size": 40,
+     "font": "Inter"
+    },
+    "headings": [
+     {
+      "text": "menu",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 22,
+      "vw": 5.6,
+      "font": "Material Symbols Outlined",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": true,
+      "align": "center",
+      "position": "left",
+      "widthRatio": 0.09,
+      "top": 14,
+      "tag": "button",
+      "kind": "heading"
+     },
+     {
+      "text": "SIKATAMA",
+      "words": 1,
+      "chars": 8,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Inter",
+      "weight": 700,
+      "tracking": 0,
+      "leading": 1.25,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.33,
+      "top": 24,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "close",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Material Symbols Outlined",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": true,
+      "align": "center",
+      "position": "left",
+      "widthRatio": 0.06,
+      "top": 69,
+      "tag": "button",
+      "kind": "heading"
+     },
+     {
+      "text": "Selamat Datang di SIKATAMA",
+      "words": 4,
+      "chars": 26,
+      "lines": 2,
+      "size": 40,
+      "vw": 10.3,
+      "font": "Inter",
+      "weight": 800,
+      "tracking": -0.045,
+      "leading": 0.92,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 104,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "home",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Material Symbols Outlined",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": true,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.06,
+      "top": 197,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "person",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Material Symbols Outlined",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": true,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.06,
+      "top": 249,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "arrow_forward",
+      "words": 1,
+      "chars": 13,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Material Symbols Outlined",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": true,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.06,
+      "top": 768,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "login",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Material Symbols Outlined",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": true,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.06,
+      "top": 784,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Setiap kedatangan tercatat. Setiap kunjungan terpantau.",
+      "words": 6,
+      "chars": 55,
+      "lines": 3,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Inter",
+      "weight": 600,
+      "tracking": -0.01,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 924,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "SIKATAMA",
+      "words": 1,
+      "chars": 8,
+      "lines": 1,
+      "size": 58.5,
+      "vw": 15,
+      "font": "Inter",
+      "weight": 800,
+      "tracking": -0.05,
+      "leading": 0.8,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 2820,
+      "tag": "div",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 10,
+     "maxLines": 3,
+     "over2Lines": 1,
+     "statements": 1,
+     "centered": 2,
+     "medianWords": 1,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Inter",
+       "share": 0.97,
+       "mono": false
+      },
+      {
+       "family": "Material Symbols Outlined",
+       "share": 0.03,
+       "mono": true
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      13,
+      14,
+      15,
+      18,
+      20,
+      22,
+      24,
+      32,
+      40,
+      59
+     ],
+     "sizeCount": 10,
+     "notLoaded": [],
+     "body": {
+      "font": "Inter",
+      "size": 18,
+      "leading": 1.63,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 11.2
+     },
+     "measureChars": 40,
+     "max": {
+      "size": 58.5,
+      "vw": 15,
+      "font": "Inter",
+      "text": "SIKATAMA"
+     },
+     "monoShare": 0.03,
+     "monoProseShare": 0.03,
+     "monoFamilies": [
+      "Material Symbols Outlined"
+     ],
+     "monoSamples": [
+      "menu",
+      "login",
+      "close",
+      "home",
+      "person",
+      "login"
+     ],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.02,
+     "centerShare": 0.01,
+     "smallText": 0
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#f9fbfc",
+     "bodyBgHsl": {
+      "h": 200,
+      "s": 0.33,
+      "l": 0.98
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#f8f9ff",
+       "top": 0,
+       "hsl": {
+        "h": 231,
+        "s": 1,
+        "l": 0.99
+       }
+      },
+      {
+       "color": "#ffffff",
+       "top": 0,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      },
+      {
+       "color": "#131b2e",
+       "top": 64,
+       "hsl": {
+        "h": 222,
+        "s": 0.42,
+        "l": 0.13
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#c7d2e0",
+       "share": 0.55
+      },
+      {
+       "color": "#45464d",
+       "share": 0.22
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.14
+      },
+      {
+       "color": "#0b1c30",
+       "share": 0.05
+      },
+      {
+       "color": "#131b2e",
+       "share": 0.02
+      }
+     ],
+     "button": {
+      "bg": "#86f2e4",
+      "hsl": {
+       "h": 172,
+       "s": 0.81,
+       "l": 0.74
+      },
+      "fg": "#006f66"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 3,
+     "inHero": 3,
+     "radius": 8,
+     "height": 48,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "home Beranda",
+      "login Login Admin",
+      "Daftar Kunjungan arrow_forward"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 0,
+     "roundedMedia": 4,
+     "mediaRadius": 12,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 2,
+     "fixed": true,
+     "height": 64,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "inter",
+     "material symbols outlined"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "pageH": 2958,
+    "margins": {
+     "left": 16,
+     "right": 16
+    },
+    "sections": [
+     {
+      "sel": "section.relative.flex",
+      "tag": "section",
+      "top": 64,
+      "height": 780,
+      "words": 85,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Selamat Datang di",
+       "size": 40,
+       "tag": "h1"
+      },
+      "left": 16,
+      "right": 25,
+      "textLeft": 16,
+      "textRight": 25,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.bg-surface.px-margin-mobile",
+      "tag": "section",
+      "top": 844,
+      "height": 1542,
+      "words": 31,
+      "media": 4,
+      "middle": 0,
+      "heading": {
+       "text": "Setiap kedatangan tercatat. Setiap kunjungan terpa",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 16,
+      "right": 16,
+      "textLeft": 16,
+      "textRight": 49,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer.w-full.bg-primary-container",
+      "tag": "footer",
+      "top": 2386,
+      "height": 572,
+      "words": 49,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "SIKATAMA",
+       "size": 59,
+       "tag": "div"
+      },
+      "left": 16,
+      "right": 25,
+      "textLeft": 16,
+      "textRight": 25,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Selamat Datang di SIKATAMA",
+      "size": 40,
+      "top": 104,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 16,
+      "n": 5
+     }
+    ],
+    "leftBlocks": 5,
+    "bodySize": 18,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  }
+ ],
+ "findings": [
+  {
+   "level": "FAIL",
+   "id": "mono",
+   "width": 1440,
+   "message": "Monospace type outside code: Material Symbols Outlined — e.g. \"login\", \"arrow_forward\"",
+   "fix": "Set it in the text face. Monospace is for literal code inside <pre>/<code> only.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "no-footage",
+   "width": 1440,
+   "message": "No video anywhere on the page.",
+   "fix": "Look for one honest clip with scripts/assets.mjs --video (the place, the material, the process) and use it as a muted loop with a poster frame. Defend its absence only if no clip fits the subject."
+  },
+  {
+   "level": "WARN",
+   "id": "off-centre",
+   "width": 1440,
+   "message": "The margins differ: 64px on the left, 80px on the right, at 1440px.",
+   "fix": "Put the navigation and the content on one pair of margins; check for padding on one side only, a scrollbar gutter, or a header on another inset than the page."
+  },
+  {
+   "level": "WARN",
+   "id": "still-page",
+   "width": 1440,
+   "message": "Little motion: 11 element(s) moved while the page loaded and scrolled.",
+   "fix": "Give every section an entrance for its parts (not one fade of the whole block) and add one moving picture: a looping clip or a slow move on a photograph."
+  },
+  {
+   "level": "FAIL",
+   "id": "headline-lines",
+   "width": 390,
+   "message": "1 headline(s) wrap past two lines at 390px: \"Setiap kedatangan tercatat. Setiap kunjungan ter\" → 3 lines (6 words, 32px)",
+   "fix": "Cut words first (a headline is a title, not a sentence). Then give it a wider measure. Lower the size only as a last resort and never below the scale you chose. A real statement paragraph belongs in a <p> or <blockquote> at 24px or less."
+  },
+  {
+   "level": "WARN",
+   "id": "size-count",
+   "width": 390,
+   "message": "10 different font sizes (13, 14, 15, 18, 20, 22, 24, 32, 40, 59).",
+   "fix": "A page needs about five: display, heading, lead, body, small."
+  }
+ ],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "C:\\Users\\hably\\Documents\\GitHub\\E-Tamu\\.taste-skill\\after-home\\desktop-fold.jpg",
+   "pages": [
+    "C:\\Users\\hably\\Documents\\GitHub\\E-Tamu\\.taste-skill\\after-home\\desktop-page-01.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "tablet",
+   "width": 768,
+   "fold": "C:\\Users\\hably\\Documents\\GitHub\\E-Tamu\\.taste-skill\\after-home\\tablet-fold.jpg",
+   "pages": [
+    "C:\\Users\\hably\\Documents\\GitHub\\E-Tamu\\.taste-skill\\after-home\\tablet-page-01.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "C:\\Users\\hably\\Documents\\GitHub\\E-Tamu\\.taste-skill\\after-home\\mobile-fold.jpg",
+   "pages": [
+    "C:\\Users\\hably\\Documents\\GitHub\\E-Tamu\\.taste-skill\\after-home\\mobile-page-01.jpg"
+   ],
+   "film": []
+  }
+ ]
+}
