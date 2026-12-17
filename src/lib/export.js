@@ -30,8 +30,7 @@ export function flattenVisits(visits) {
     'Tujuan (Yang Ditemui)': v.employees?.full_name || 'Lobi',
     Keperluan: purposeLabel(v.purpose),
     Catatan: v.remarks || '-',
-    'Waktu Masuk': formatDateTime(v.check_in_at),
-    Status: v.status === 'active' ? 'Sedang Di Dalam' : v.status === 'completed' ? 'Selesai' : v.status
+    'Waktu Masuk': formatDateTime(v.check_in_at)
   }))
 }
 
