@@ -23,7 +23,8 @@ function formatDateTime(value) {
 
 // Bentuk baris datar dari data visits untuk export
 export function flattenVisits(visits) {
-  return visits.map((v) => ({
+  return visits.map((v, i) => ({
+    No: i + 1,
     'Nama Pengunjung': v.visitors?.full_name || '-',
     'No. Telepon': v.visitors?.phone || '-',
     'Tujuan (Yang Ditemui)': v.employees?.full_name || 'Lobi',
