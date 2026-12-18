@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+﻿import { useEffect, useMemo, useRef, useState } from 'react'
 import { supabase } from '../lib/supabase.js'
 import Icon from '../components/Icon.jsx'
 import { useSiteSettings } from '../context/SiteSettingsContext.jsx'
@@ -15,7 +15,7 @@ const PURPOSE_OPTIONS = [
 ]
 
 const inputClass =
-  'w-full pl-10 pr-4 py-3 rounded-lg border border-outline bg-surface-bright focus:ring-2 focus:ring-secondary focus:border-secondary transition-all font-body-md text-body-md placeholder:text-outline/60'
+  'w-full pl-10 pr-4 py-3 rounded-xl border border-white/70 bg-white/55 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] focus:ring-2 focus:ring-secondary/30 focus:border-secondary/50 focus:bg-white/75 transition-all font-body-md text-body-md placeholder:text-outline/60 text-on-surface'
 
 export default function RegistrationForm() {
   const [date, setDate] = useState('')
@@ -127,86 +127,117 @@ export default function RegistrationForm() {
       setShowToast(true)
       toastTimer.current = setTimeout(() => setShowToast(false), 5000)
     } catch (err) {
-      const detail = [
-        err.message || 'Gagal menyimpan registrasi.',
-        err.code ? `[code: ${err.code}]` : '',
-        err.details ? `[details: ${err.details}]` : '',
-        err.hint ? `[hint: ${err.hint}]` : ''
-      ].filter(Boolean).join(' ')
-      setError(detail)
+      console.warn('Gagal menyimpan registrasi:', err)
+      const safeMessages = new Set([
+        'Nama wajib diisi.',
+        'Nama terlalu pendek.',
+        'Format nomor telepon tidak valid.',
+        'Tujuan kunjungan wajib diisi.',
+        'Keperluan wajib diisi.'
+      ])
+      const msg = typeof err?.message === 'string' ? err.message.trim() : ''
+      setError(safeMessages.has(msg) ? msg : 'Gagal menyimpan registrasi. Silakan coba lagi.')
     } finally {
       setSubmitting(false)
     }
   }
 
   return (
-    <div className="bg-surface text-on-surface min-h-screen flex flex-col">
-      <main className="pt-24 pb-xl px-margin-mobile md:px-margin-desktop bg-surface">
+    <div className="bg-[#eef6f8] text-on-surface min-h-screen flex flex-col relative overflow-hidden">
+      {/* Glass backdrop */}
+      <div className="pointer-events-none absolute inset-0">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_900px_500px_at_10%_0%,rgba(134,242,228,0.35),transparent_60%),radial-gradient(ellipse_700px_500px_at_90%_10%,rgba(187,225,251,0.45),transparent_60%),linear-gradient(180deg,#edf8f7_0%,#f6f9ff_45%,#eef3fb_100%)]" />
+        <div className="floating-orb" style={{ width: 420, height: 420, left: '-80px', top: '120px', background: 'radial-gradient(circle at 30% 30%, rgba(107,216,203,0.40), rgba(0,106,97,0.06) 60%, transparent 72%)', filter: 'blur(2px)' }} />
+        <div className="floating-orb orb-alt" style={{ width: 320, height: 320, right: '6%', top: '18%', background: 'radial-gradient(circle at 30% 30%, rgba(147,197,253,0.45), rgba(59,130,246,0.05) 60%, transparent 72%)', filter: 'blur(2px)' }} />
+        <div className="absolute -bottom-24 left-1/3 w-[520px] h-[520px] rounded-full bg-[radial-gradient(circle_at_30%_30%,rgba(255,255,255,0.9),rgba(255,255,255,0)_70%)] opacity-70" />
+      </div>
+
+      <main className="pt-24 pb-xl px-margin-mobile md:px-margin-desktop relative z-10">
         <div className="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter">
           {/* Left: context image */}
           <div className="lg:col-span-5 hidden lg:flex flex-col justify-center">
-            <div className="relative rounded-xl overflow-hidden h-full min-h-[500px] bg-surface-container-low">
+            <div className="relative rounded-3xl overflow-hidden h-full min-h-[560px] bg-surface-container-low border border-white/50 shadow-[0_24px_70px_rgba(15,23,42,0.16)]">
               {!settingsLoading && (
                 <img
                   alt="Lobi korporat profesional"
-                  className="absolute inset-0 w-full h-full object-cover"
+                  className="absolute inset-0 w-full h-full object-cover scale-[1.01]"
                   style={{ objectPosition: settings.form_bg_pos === 'top' ? '50% 0%' : settings.form_bg_pos === 'bottom' ? '50% 100%' : (settings.form_bg_pos === 'center' || !settings.form_bg_pos ? '50% 50%' : settings.form_bg_pos) }}
                   src={settings.form_bg_url || 'https://lh3.googleusercontent.com/aida-public/AB6AXuADZ3rpZT5KecUPyHDx8h8WQ7yF1BTl-sGwOzPq0zsq66uQ4nNUbMR3o7bs6NLtJhoGj4q6eSWEBXGt76FkKUNbPb1x96TEu1LB8OzSTkHO-DP7XNEEbxIrFZNuwdy0_kGJO08Fm7rTBFRvaTatID3XVlhGP45a3FUdaAovkyJNPnfCTdvyRnEcRW4VqwloYpnf5Hf9L0UypOrCSbje44GVX5XX9JnUZKQSBK5rMdL951hLiD83eCY-NGBoII0jVZ6JAeQrrInnB1M'}
                 />
               )}
-              <div className="absolute inset-0 bg-gradient-to-t from-primary-container/80 to-transparent flex flex-col justify-end p-lg">
-                <h2 className="font-headline-lg text-headline-lg text-on-primary mb-sm">
-                  Keamanan Ditingkatkan
-                </h2>
-                <p className="font-body-md text-body-md text-surface-variant opacity-90">
-                  Buku tamu digital kami memastikan setiap entri dilacak dan
-                  diverifikasi untuk keamanan sesuai kebijakan Pengadilan Militer Utama.
-                </p>
+              <div className="absolute inset-0 bg-gradient-to-t from-primary-container/85 via-primary-container/20 to-transparent" />
+              <div className="absolute top-5 left-5 right-5 flex justify-between items-start">
+                <div className="px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white/90 font-label-sm text-label-sm">
+                  SIKATAMA
+                </div>
+              </div>
+              <div className="absolute inset-x-0 bottom-0 p-lg">
+                <div className="rounded-2xl bg-white/12 backdrop-blur-md border border-white/20 p-5 shadow-[0_10px_30px_rgba(0,0,0,0.12)]">
+                  <h2 className="font-headline-lg text-headline-lg text-on-primary mb-sm">
+                    Keamanan Ditingkatkan
+                  </h2>
+                  <p className="font-body-md text-body-md text-surface-variant/95">
+                    Buku tamu digital kami memastikan setiap entri dilacak dan
+                    diverifikasi untuk keamanan sesuai kebijakan Pengadilan Militer Utama.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
 
           {/* Right: form */}
           <div className="lg:col-span-7">
-            <section className="bg-surface-container-lowest p-md md:p-lg rounded-xl border border-outline-variant shadow-[0px_4px_12px_rgba(15,23,42,0.05)]">
-              <div className="mb-lg">
+            <section className="relative overflow-hidden p-md md:p-lg rounded-3xl border border-white/60 bg-white/45 backdrop-blur-xl shadow-[0_24px_70px_rgba(15,23,42,0.12),0_1px_0_rgba(255,255,255,0.8)_inset]">
+              <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.72)_0%,rgba(255,255,255,0.28)_45%,rgba(255,255,255,0.10)_100%)]" />
+              <div className="pointer-events-none absolute -top-24 -right-24 w-56 h-56 rounded-full bg-secondary/10 blur-3xl" />
+              <div className="pointer-events-none absolute -bottom-20 -left-16 w-48 h-48 rounded-full bg-sky-200/30 blur-3xl" />
+
+              <div className="relative mb-lg">
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/55 border border-white/70 text-secondary mb-4 shadow-[0_4px_12px_rgba(15,23,42,0.04)] backdrop-blur-md">
+                  <span className="w-1.5 h-1.5 rounded-full bg-secondary" />
+                  <span className="font-label-sm text-label-sm tracking-wide">Formulir Kunjungan</span>
+                </div>
                 <h1 className="font-headline-lg text-headline-lg text-on-surface">
                   Registrasi Pengunjung
                 </h1>
-                <p className="font-body-md text-body-md text-on-surface-variant mt-xs">
+                <p className="font-body-md text-body-md text-on-surface-variant mt-xs max-w-xl">
                   Silakan lengkapi formulir di bawah ini untuk mendaftarkan
                   kunjungan Anda.
                 </p>
               </div>
 
               {error && (
-                <div className="mb-4 p-3 rounded-lg bg-error-container text-on-error-container text-label-md">
+                <div className="relative mb-4 p-3 rounded-xl bg-error-container/90 text-on-error-container text-label-md border border-error/10 backdrop-blur-sm">
                   {error}
                 </div>
               )}
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-md mb-lg">
-                <div className="bg-surface-container-low p-sm rounded-lg border border-outline-variant/30">
+              <div className="relative grid grid-cols-1 sm:grid-cols-2 gap-md mb-lg">
+                <div className="bg-white/45 backdrop-blur-md p-sm rounded-xl border border-white/70 shadow-[0_8px_20px_rgba(15,23,42,0.04),inset_0_1px_0_rgba(255,255,255,0.9)]">
                   <span className="font-label-sm text-label-sm text-on-surface-variant block mb-1">
                     Tanggal Hari Ini
                   </span>
                   <div className="flex items-center gap-2 text-on-surface">
-                    <Icon name="calendar_today" className="text-[20px]" />
+                    <span className="w-8 h-8 rounded-lg bg-secondary/10 text-secondary flex items-center justify-center">
+                      <Icon name="calendar_today" className="text-[18px]" />
+                    </span>
                     <span className="font-body-md text-body-md font-medium">{date}</span>
                   </div>
                 </div>
-                <div className="bg-surface-container-low p-sm rounded-lg border border-outline-variant/30">
+                <div className="bg-white/45 backdrop-blur-md p-sm rounded-xl border border-white/70 shadow-[0_8px_20px_rgba(15,23,42,0.04),inset_0_1px_0_rgba(255,255,255,0.9)]">
                   <span className="font-label-sm text-label-sm text-on-surface-variant block mb-1">
                     Waktu Masuk
                   </span>
                   <div className="flex items-center gap-2 text-on-surface">
-                    <Icon name="schedule" className="text-[20px]" />
+                    <span className="w-8 h-8 rounded-lg bg-secondary/10 text-secondary flex items-center justify-center">
+                      <Icon name="schedule" className="text-[18px]" />
+                    </span>
                     <span className="font-body-md text-body-md font-medium">{time}</span>
                   </div>
                 </div>
               </div>
 
-              <form className="space-y-md" onSubmit={handleSubmit}>
+              <form className="relative space-y-md" onSubmit={handleSubmit}>
                 <div className="space-y-1">
                   <label className="font-label-md text-label-md text-on-surface" htmlFor="fullName">
                     Nama Lengkap
@@ -216,6 +247,7 @@ export default function RegistrationForm() {
                     <input
                       id="fullName"
                       required
+                      maxLength={120}
                       value={form.fullName}
                       onChange={update('fullName')}
                       className={inputClass}
@@ -234,6 +266,7 @@ export default function RegistrationForm() {
                     <input
                       id="phoneNumber"
                       required
+                      maxLength={30}
                       value={form.phoneNumber}
                       onChange={update('phoneNumber')}
                       className={inputClass}
@@ -265,7 +298,7 @@ export default function RegistrationForm() {
                       autoComplete="off"
                     />
                     {destOpen && destInput.trim().length >= 2 && (
-                      <div className="absolute z-20 mt-1 w-full bg-surface-container-lowest border border-outline-variant rounded-lg shadow-lg max-h-60 overflow-y-auto">
+                      <div className="absolute z-20 mt-2 w-full bg-white/70 backdrop-blur-xl border border-white/70 rounded-xl shadow-[0_16px_40px_rgba(15,23,42,0.12)] max-h-60 overflow-y-auto">
                         {destMatches.length === 0 && (
                           <div className="px-4 py-3 text-label-md text-on-surface-variant">
                             Tidak ada rekomendasi
@@ -276,7 +309,7 @@ export default function RegistrationForm() {
                             key={emp.id}
                             type="button"
                             onClick={() => pickEmployee(emp)}
-                            className="w-full text-left px-4 py-2.5 hover:bg-surface-container-high transition-all flex flex-col"
+                            className="w-full text-left px-4 py-2.5 hover:bg-white/70 transition-all flex flex-col"
                           >
                             <span className="font-label-md text-label-md text-on-surface">
                               {emp.full_name}{emp.rank ? ` (${emp.rank})` : ''}
@@ -289,7 +322,7 @@ export default function RegistrationForm() {
                         <button
                           type="button"
                           onClick={chooseOther}
-                          className="w-full text-left px-4 py-2.5 hover:bg-surface-container-high transition-all flex items-center gap-2 border-t border-outline-variant"
+                          className="w-full text-left px-4 py-2.5 hover:bg-secondary/5 transition-all flex items-center gap-2 border-t border-white/70"
                         >
                           <Icon name="add" className="text-[18px] text-secondary" />
                           <span className="font-label-md text-label-md text-secondary">Lainnya (tulis sendiri)</span>
@@ -306,6 +339,7 @@ export default function RegistrationForm() {
                         className={inputClass}
                         placeholder="Sebutkan nama yang dimaksud"
                         type="text"
+                        maxLength={200}
                       />
                     </div>
                   )}
@@ -341,6 +375,7 @@ export default function RegistrationForm() {
                       <input
                         id="otherPurpose"
                         required
+                        maxLength={200}
                         value={form.otherPurpose}
                         onChange={update('otherPurpose')}
                         className={inputClass}
@@ -357,9 +392,10 @@ export default function RegistrationForm() {
                   </label>
                   <textarea
                     id="remarks"
+                    maxLength={500}
                     value={form.remarks}
                     onChange={update('remarks')}
-                    className="w-full px-4 py-3 rounded-lg border border-outline bg-surface-bright focus:ring-2 focus:ring-secondary focus:border-secondary transition-all font-body-md text-body-md placeholder:text-outline/60"
+                    className="w-full px-4 py-3 rounded-xl border border-white/70 bg-white/55 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] focus:ring-2 focus:ring-secondary/30 focus:border-secondary/50 focus:bg-white/75 transition-all font-body-md text-body-md placeholder:text-outline/60 text-on-surface"
                     placeholder="Contoh: instansi asal, nomor surat, atau keperluan khusus"
                     rows="3"
                   />
@@ -369,11 +405,14 @@ export default function RegistrationForm() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full bg-secondary text-on-primary h-12 rounded-lg font-label-md text-label-md font-bold shadow-md hover:bg-secondary/90 active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-60"
+                    className="w-full bg-secondary text-on-primary h-12 rounded-xl font-label-md text-label-md font-bold shadow-[0_14px_28px_rgba(0,106,97,0.28)] hover:bg-secondary/90 hover:shadow-[0_18px_34px_rgba(0,106,97,0.34)] hover:-translate-y-0.5 active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-60 disabled:hover:translate-y-0"
                   >
                     <Icon name="how_to_reg" />
                     {submitting ? 'Mendaftarkan...' : 'Kirim Registrasi'}
                   </button>
+                  <p className="mt-3 text-center font-label-sm text-label-sm text-on-surface-variant/80">
+                    Data kunjungan dicatat untuk keperluan administrasi dan keamanan.
+                  </p>
                 </div>
               </form>
             </section>
@@ -391,7 +430,7 @@ export default function RegistrationForm() {
             Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama
           </span>
           <p className="font-body-md text-body-md text-surface-variant text-center md:text-left mt-1">
-            © 2026 Sistem Buku Tamu Digital.
+            Â© 2026 Sistem Buku Tamu Digital.
           </p>
         </div>
         <div className="flex items-center self-center md:self-end pl-1">

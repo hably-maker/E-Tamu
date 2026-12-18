@@ -70,7 +70,7 @@ export default function VisitChart({ chartMode, setChartMode, daily, weekly, mon
     : ''
 
   return (
-    <div className="glass-card rounded-xl p-6 mb-8 shadow-sm">
+    <div className="glass-card lift-card rounded-2xl p-6 mb-8 border border-white/60 shadow-[0_14px_36px_rgba(15,23,42,0.06)]">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between mb-6">
         <div className="min-w-0">
           <p className="font-label-sm text-label-sm text-secondary tracking-[0.08em] uppercase mb-1">
