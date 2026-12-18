@@ -289,6 +289,13 @@ export default function AdminDashboard() {
         })
         .eq('id', 1)
       if (error) throw error
+      logActivity({
+        profile,
+        action: 'Menyimpan Pengaturan',
+        targetType: 'site_settings',
+        targetName: 'Pengaturan Tampilan',
+        detail: 'Memperbarui logo/background/favicon/posisi tampilan'
+      })
       reload()
       alert('Pengaturan berhasil disimpan.')
     } catch (err) {
@@ -420,6 +427,13 @@ export default function AdminDashboard() {
           position: empForm.position.trim() || null
         })
       if (error) throw error
+      logActivity({
+        profile,
+        action: 'Menambah Pegawai',
+        targetType: 'employees',
+        targetName: empForm.fullName.trim(),
+        detail: `Pangkat: ${empForm.rank.trim() || '-'}, Jabatan: ${empForm.position.trim() || '-'}`
+      })
       setEmpForm({ fullName: '', rank: '', position: '' })
       loadEmployees()
     } catch (err) {
@@ -455,6 +469,14 @@ export default function AdminDashboard() {
         })
         .eq('id', editingEmp.id)
       if (error) throw error
+      logActivity({
+        profile,
+        action: 'Mengedit Pegawai',
+        targetType: 'employees',
+        targetId: editingEmp.id,
+        targetName: empEditForm.fullName.trim(),
+        detail: `Pangkat: ${empEditForm.rank.trim() || '-'}, Jabatan: ${empEditForm.position.trim() || '-'}`
+      })
       closeEditEmp()
       loadEmployees()
     } catch (err) {
@@ -464,9 +486,18 @@ export default function AdminDashboard() {
 
   const deleteEmployee = async (id) => {
     if (!confirm('Yakin ingin menghapus pegawai ini?')) return
+    const target = employees.find((e) => e.id === id)
     try {
       const { error } = await supabase.from('employees').delete().eq('id', id)
       if (error) throw error
+      logActivity({
+        profile,
+        action: 'Menghapus Pegawai',
+        targetType: 'employees',
+        targetId: id,
+        targetName: target?.full_name || '-',
+        detail: target?.position ? `Jabatan: ${target.position}` : null
+      })
       loadEmployees()
     } catch (err) {
       alert(err.message || 'Gagal menghapus pegawai.')
@@ -529,6 +560,13 @@ export default function AdminDashboard() {
         p_role: 'admin'
       })
       if (error) throw error
+      logActivity({
+        profile,
+        action: 'Menambah Admin',
+        targetType: 'profiles',
+        targetName: adminForm.fullName.trim() || adminForm.email.trim(),
+        detail: `Email: ${adminForm.email.trim()}`
+      })
       setAdminForm({ fullName: '', email: '', password: '' })
       loadAdmins()
     } catch (err) {
@@ -539,6 +577,7 @@ export default function AdminDashboard() {
   }
 
   const toggleAdminRole = async (id, currentRole) => {
+    const target = admins.find((a) => a.id === id)
     const newRole = currentRole === 'admin' ? 'staff' : 'admin'
     try {
       const { error } = await supabase.rpc('admin_update_role', {
@@ -546,6 +585,14 @@ export default function AdminDashboard() {
         p_new_role: newRole
       })
       if (error) throw error
+      logActivity({
+        profile,
+        action: 'Mengubah Peran Admin',
+        targetType: 'profiles',
+        targetId: id,
+        targetName: target?.full_name || target?.email || '-',
+        detail: `Peran: ${currentRole} -> ${newRole}`
+      })
       loadAdmins()
     } catch (err) {
       alert(err.message || 'Gagal mengubah peran.')
@@ -580,6 +627,14 @@ export default function AdminDashboard() {
         p_new_password: newPassword
       })
       if (error) throw error
+      logActivity({
+        profile,
+        action: 'Mereset Kata Sandi Admin',
+        targetType: 'profiles',
+        targetId: resetTarget.id,
+        targetName: resetTarget.full_name || resetTarget.email || '-',
+        detail: `Email: ${resetTarget.email || '-'}`
+      })
       closeResetDialog()
       loadAdmins()
     } catch (err) {
@@ -779,12 +834,27 @@ export default function AdminDashboard() {
     return q.order('check_in_at', { ascending: false })
   }
 
+  const fetchAllExportRows = async () => {
+    const pageSize = 1000
+    let from = 0
+    const all = []
+
+    while (true) {
+      const { data, error } = await buildExportQuery().range(from, from + pageSize - 1)
+      if (error) throw error
+      const batch = data || []
+      all.push(...batch)
+      if (batch.length < pageSize) break
+      from += pageSize
+    }
+
+    return all
+  }
+
   const handleExport = async (type) => {
     setExporting(true)
     try {
-      const { data, error } = await buildExportQuery()
-      if (error) throw error
-      const rows = data || []
+      const rows = await fetchAllExportRows()
       const stamp = new Date().toISOString().slice(0, 10)
       if (type === 'csv') await exportCSV(rows, `kunjungan-${stamp}`)
       else if (type === 'excel') await exportExcel(rows, `kunjungan-${stamp}`)

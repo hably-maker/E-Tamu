@@ -3,9 +3,8 @@ import { supabase } from './supabase.js'
 export async function logActivity({ profile, action, targetType, targetId, targetName, detail }) {
   if (!profile) return
   try {
+    // Identitas admin ditentukan server-side (auth.uid + profiles) oleh RPC.
     const { error } = await supabase.rpc('log_activity', {
-      p_admin_id: profile.id || null,
-      p_admin_name: profile.full_name || 'Admin',
       p_action: action,
       p_target_type: targetType,
       p_target_id: targetId || null,

@@ -61,7 +61,7 @@ export default function App() {
           <Route
             path="/tv"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute requireAdmin>
                 <TvDisplay />
               </ProtectedRoute>
             }
@@ -69,7 +69,7 @@ export default function App() {
           <Route
             path="/admin"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute requireAdmin>
                 <AdminDashboard />
               </ProtectedRoute>
             }
