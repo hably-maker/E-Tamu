@@ -51,6 +51,7 @@ export default function AdminDashboard() {
   useEffect(() => {
     setSearchResults([])
     setSearchQuery('')
+    searchQueryRef.current = ''
     setQuery('')
     if (searchDebounceRef.current) clearTimeout(searchDebounceRef.current)
     // Kembali ke dasbor: muat ulang tanpa filter pencarian
@@ -75,8 +76,12 @@ export default function AdminDashboard() {
   const [employeeFilter, setEmployeeFilter] = useState('all')
   const [dateFilterStart, setDateFilterStart] = useState('')
   const [dateFilterEnd, setDateFilterEnd] = useState('')
+  const employeeFilterRef = useRef('all')
+  const dateFilterStartRef = useRef('')
+  const dateFilterEndRef = useRef('')
   const [query, setQuery] = useState('')
   const [searchQuery, setSearchQuery] = useState('') // debounced server search query
+  const searchQueryRef = useRef('')
   const [searchResults, setSearchResults] = useState([])
   const [searchLoading, setSearchLoading] = useState(false)
   const searchDebounceRef = useRef(null)
@@ -103,15 +108,15 @@ export default function AdminDashboard() {
     // `null` eksplisit = tanpa filter, jadi harus dibedakan dari "tidak diisi"
     const pick = (key, fallback) =>
       Object.prototype.hasOwnProperty.call(opts, key) ? opts[key] : fallback
-    const search = pick('search', tab === 'dasbor' ? searchQuery : '')
+    const search = pick('search', tab === 'dasbor' ? searchQueryRef.current : '')
     if (!opts.silent) setVisitsLoading(true)
 
     const { data, error } = await supabase.rpc('admin_visits_page', {
       p_page: pageToLoad,
       p_page_size: PAGE_SIZE,
-      p_employee_id: pick('employeeId', employeeFilter !== 'all' ? employeeFilter : null),
-      p_date_start: pick('dateStart', dateFilterStart || null),
-      p_date_end: pick('dateEnd', dateFilterEnd || null),
+      p_employee_id: pick('employeeId', employeeFilterRef.current !== 'all' ? employeeFilterRef.current : null),
+      p_date_start: pick('dateStart', dateFilterStartRef.current || null),
+      p_date_end: pick('dateEnd', dateFilterEndRef.current || null),
       p_query: search || null,
       p_tz_offset_minutes: -new Date().getTimezoneOffset()
     })
@@ -163,6 +168,7 @@ export default function AdminDashboard() {
     if (!q.trim()) {
       setSearchResults([])
       setSearchQuery('')
+      searchQueryRef.current = ''
       return
     }
     setSearchLoading(true)
@@ -176,6 +182,7 @@ export default function AdminDashboard() {
       if (error) throw error
       setSearchResults(data || [])
       setSearchQuery(q.trim())
+      searchQueryRef.current = q.trim()
     } catch (err) {
       console.error('Search error:', err)
       setSearchResults([])
@@ -194,6 +201,7 @@ export default function AdminDashboard() {
         // supaya hasil & pagination konsisten.
         const q = value.trim()
         setSearchQuery(q)
+        searchQueryRef.current = q
         setPage(1)
         pageRef.current = 1
         await loadVisits(1, { search: q })
@@ -703,9 +711,9 @@ export default function AdminDashboard() {
 
   // Handler yang dipakai komponen tab: filter, reset, dan pagination
   const handleFilterChange = ({ employeeId, dateStart, dateEnd }) => {
-    if (employeeId !== undefined) setEmployeeFilter(employeeId)
-    if (dateStart !== undefined) setDateFilterStart(dateStart)
-    if (dateEnd !== undefined) setDateFilterEnd(dateEnd)
+    if (employeeId !== undefined) { setEmployeeFilter(employeeId); employeeFilterRef.current = employeeId }
+    if (dateStart !== undefined) { setDateFilterStart(dateStart); dateFilterStartRef.current = dateStart }
+    if (dateEnd !== undefined) { setDateFilterEnd(dateEnd); dateFilterEndRef.current = dateEnd }
     setPage(1)
     pageRef.current = 1
     // Hanya kirim parameter yang benar-benar berubah
@@ -720,7 +728,11 @@ export default function AdminDashboard() {
     setEmployeeFilter('all')
     setDateFilterStart('')
     setDateFilterEnd('')
+    employeeFilterRef.current = 'all'
+    dateFilterStartRef.current = ''
+    dateFilterEndRef.current = ''
     setSearchQuery('')
+    searchQueryRef.current = ''
     setQuery('')
     setPage(1)
     pageRef.current = 1
