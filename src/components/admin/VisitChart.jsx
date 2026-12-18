@@ -23,10 +23,12 @@ const MODES = [
 
 function niceMax(value) {
   const v = Math.max(1, value)
-  if (v <= 5) return 5
+  if (v <= 4) return 4
   const magnitude = 10 ** Math.floor(Math.log10(v))
   const step = magnitude / 2
-  return Math.ceil(v / step) * step
+  const m = Math.ceil(v / step) * step
+  // make divisible by 4 for clean ticks
+  return Math.ceil(m / 4) * 4
 }
 
 export default function VisitChart({ chartMode, setChartMode, daily, weekly, monthly, error }) {
@@ -38,7 +40,11 @@ export default function VisitChart({ chartMode, setChartMode, daily, weekly, mon
     const counts = dataset.map((d) => Number(d.count) || 0)
     const rawMax = Math.max(0, ...counts)
     const m = niceMax(rawMax)
-    const t = [m, Math.round((m * 3) / 4), Math.round(m / 2), Math.round(m / 4), 0]
+    const step = m / 4
+    const t = [m, m - step, m - step * 2, m - step * 3, 0].map((v) => {
+      const rounded = Math.round(v * 100) / 100
+      return Number.isInteger(rounded) ? rounded : rounded
+    })
     const uniqueTicks = [...new Set(t)]
     const sum = counts.reduce((a, b) => a + b, 0)
     const peakValue = Math.max(0, ...counts)
@@ -49,9 +55,10 @@ export default function VisitChart({ chartMode, setChartMode, daily, weekly, mon
   const points = useMemo(() => {
     const n = dataset.length
     if (n === 0) return []
+    const pad = n > 1 ? 6 : 50
     return dataset.map((d, i) => {
       const count = Number(d.count) || 0
-      const x = n === 1 ? 50 : (i / (n - 1)) * 100
+      const x = n === 1 ? 50 : pad + (i / (n - 1)) * (100 - pad * 2)
       const y = 100 - (count / max) * 100
       return { x, y, count, label: d.label }
     })
@@ -115,26 +122,39 @@ export default function VisitChart({ chartMode, setChartMode, daily, weekly, mon
       <div className="relative">
         <div className="flex gap-3 sm:gap-4">
           <div
-            className="flex flex-col justify-between shrink-0 pb-10 pr-1"
-            style={{ height: chartHeight + 40 }}
+            className="relative shrink-0 pr-1"
+            style={{ height: chartHeight + 40, width: 32 }}
             aria-hidden="true"
           >
-            {ticks.map((tick, i) => (
-              <span
-                key={`${tick}-${i}`}
-                className="font-label-sm text-label-sm text-on-surface-variant/80 tabular-nums leading-none -translate-y-1/2"
-              >
-                {tick}
-              </span>
-            ))}
+            <div className="relative" style={{ height: chartHeight }}>
+              {ticks.map((tick, i) => {
+                const top = 100 - (tick / max) * 100
+                return (
+                  <span
+                    key={`${tick}-${i}`}
+                    className="absolute right-0 font-label-sm text-label-sm text-on-surface-variant/80 tabular-nums leading-none"
+                    style={{ top: `${top}%`, transform: 'translateY(-50%)' }}
+                  >
+                    {tick}
+                  </span>
+                )
+              })}
+            </div>
           </div>
 
           <div className="flex-1 min-w-0">
             <div className="relative" style={{ height: chartHeight }}>
-              <div className="absolute inset-0 flex flex-col justify-between pointer-events-none" aria-hidden="true">
-                {ticks.map((tick, i) => (
-                  <div key={`${tick}-${i}`} className="border-t border-outline-variant/35 w-full" />
-                ))}
+              <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+                {ticks.map((tick, i) => {
+                  const top = 100 - (tick / max) * 100
+                  return (
+                    <div
+                      key={`${tick}-${i}`}
+                      className="absolute left-0 right-0 border-t border-outline-variant/35"
+                      style={{ top: `${top}%` }}
+                    />
+                  )
+                })}
               </div>
 
               <svg
@@ -198,24 +218,27 @@ export default function VisitChart({ chartMode, setChartMode, daily, weekly, mon
               </div>
             </div>
 
-            <div className="flex gap-2 sm:gap-3 md:gap-4 px-1 mt-3">
-              {dataset.map((d, i) => {
-                const count = Number(d.count) || 0
+            <div className="relative mt-3 h-10">
+              {points.map((p, i) => {
                 const isActive = activeIndex === i
                 return (
-                  <div key={`${d.label}-label-${i}`} className="flex-1 min-w-0 text-center">
+                  <div
+                    key={`${p.label}-label-${i}`}
+                    className="absolute text-center"
+                    style={{ left: `${p.x}%`, transform: 'translateX(-50%)', width: `${Math.max(14, 100 / Math.max(points.length, 1))}%` }}
+                  >
                     <p
                       className={`font-label-sm text-label-sm tabular-nums leading-none mb-1 transition-colors ${
                         isActive ? 'text-on-surface' : 'text-on-surface-variant'
                       }`}
                     >
-                      {count}
+                      {p.count}
                     </p>
                     <p
                       className="font-label-sm text-label-sm text-on-surface-variant leading-tight truncate"
-                      title={d.label}
+                      title={p.label}
                     >
-                      {d.label}
+                      {p.label}
                     </p>
                   </div>
                 )
