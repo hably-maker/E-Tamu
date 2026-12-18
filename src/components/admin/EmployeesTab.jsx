@@ -17,7 +17,10 @@ export default function EmployeesTab({
   empPageSize,
   onMove,
   onEdit,
-  onDelete
+  onDelete,
+  query,
+  onSearchChange,
+  searchLoading
 }) {
   // employees = hasil pencarian, allEmployees = daftar penuh untuk batas urutan
   const fullList = allEmployees || employees
@@ -88,10 +91,25 @@ export default function EmployeesTab({
       </div>
 
       <div className="glass-card rounded-xl overflow-hidden shadow-sm">
-        <div className="px-6 py-4 border-b border-outline-variant">
+        <div className="px-6 py-4 border-b border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <h4 className="font-headline-md text-headline-md text-on-surface">
             Daftar Pegawai ({employees.length})
           </h4>
+          <div className="relative w-full sm:w-72">
+            <Icon name="search" className="absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]" />
+            <input
+              value={query || ''}
+              onChange={(e) => { onSearchChange(e.target.value); setEmpPage(1) }}
+              className="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant/60 rounded-lg font-body-md text-body-md focus:ring-2 focus:ring-secondary/20 outline-none"
+              placeholder="Cari nama, pangkat, jabatan..."
+              type="text"
+            />
+            {searchLoading && (
+              <div className="absolute right-3 top-1/2 -translate-y-1/2">
+                <div className="w-4 h-4 border-2 border-secondary border-t-transparent rounded-full animate-spin" />
+              </div>
+            )}
+          </div>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">

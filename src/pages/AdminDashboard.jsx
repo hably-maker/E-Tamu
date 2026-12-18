@@ -898,10 +898,6 @@ export default function AdminDashboard() {
 
       <div className="flex-1 min-w-0 flex flex-col h-screen overflow-hidden">
         <AdminTopbar
-          tab={tab}
-          query={query}
-          onSearchChange={handleSearchChange}
-          searchLoading={searchLoading}
           profile={profile}
           onToggleSidebar={() => setSidebarOpen((o) => !o)}
           onOpenProfile={() => navigate('/admin/profile')}
@@ -940,7 +936,10 @@ export default function AdminDashboard() {
                 onEdit: openEdit,
                 onDelete: handleDelete,
                 deletingId,
-                onLogout: handleLogout
+                onLogout: handleLogout,
+                query,
+                onSearchChange: handleSearchChange,
+                searchLoading
               }}
             />
           )}
@@ -960,6 +959,9 @@ export default function AdminDashboard() {
               onMove={moveEmployee}
               onEdit={openEditEmp}
               onDelete={deleteEmployee}
+              query={query}
+              onSearchChange={handleSearchChange}
+              searchLoading={searchLoading}
             />
           )}
 
@@ -978,6 +980,9 @@ export default function AdminDashboard() {
               onSubmitReset={submitResetPassword}
               resetting={resettingPassword}
               resetError={resetError}
+              query={query}
+              onSearchChange={handleSearchChange}
+              searchLoading={searchLoading}
             />
           )}
 
@@ -989,6 +994,9 @@ export default function AdminDashboard() {
               logPage={logPage}
               setLogPage={setLogPage}
               pageSize={LOG_PAGE_SIZE}
+              query={query}
+              onSearchChange={handleSearchChange}
+              searchLoading={searchLoading}
             />
           )}
 

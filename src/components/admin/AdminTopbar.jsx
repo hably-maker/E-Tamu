@@ -1,12 +1,5 @@
 import Icon from '../Icon.jsx'
 
-const PLACEHOLDERS = {
-  dasbor: 'Cari pengunjung, organisasi, telepon, tujuan...',
-  pegawai: 'Cari nama, pangkat, jabatan...',
-  admin: 'Cari nama, email, peran...',
-  log: 'Cari admin, aksi, target, detail...'
-}
-
 function initials(name = '') {
   return name
     .split(' ')
@@ -17,10 +10,6 @@ function initials(name = '') {
 }
 
 export default function AdminTopbar({
-  tab,
-  query,
-  onSearchChange,
-  searchLoading,
   profile,
   onToggleSidebar,
   onOpenProfile
@@ -37,28 +26,7 @@ export default function AdminTopbar({
             <Icon name="menu" className="text-[22px]" />
           </button>
         </div>
-        <div className="hidden md:flex flex-1 justify-center px-8">
-          <div className="relative w-full max-w-md">
-            <Icon
-              name="search"
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]"
-            />
-            <input
-              value={query}
-              onChange={(e) => onSearchChange(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full font-body-md text-body-md focus:ring-2 focus:ring-secondary/20 outline-none"
-              placeholder={PLACEHOLDERS[tab] || 'Cari...'}
-              type="text"
-            />
-            {searchLoading && (
-              <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1 text-on-surface-variant text-xs">
-                <div className="w-4 h-4 border-2 border-secondary border-t-transparent rounded-full animate-spin" />
-                <span>Mencari...</span>
-              </div>
-            )}
-          </div>
-        </div>
-        <div className="flex items-center gap-3 border-l border-outline-variant pl-4">
+        <div className="flex items-center gap-3 border-l border-outline-variant pl-4 ml-auto">
           <div className="text-right hidden sm:block">
             <p className="font-label-md text-label-md text-on-surface font-bold leading-tight">
               {profile?.full_name || 'Admin'}
