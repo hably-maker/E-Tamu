@@ -50,8 +50,10 @@ export default function App() {
           <Route
             path="/"
             element={
-              <main className="pt-16 flex-1">
-                <Hero />
+              <main className="pt-16 lg:h-screen lg:flex lg:flex-col lg:overflow-hidden">
+                <div className="lg:flex-1 lg:min-h-0">
+                  <Hero />
+                </div>
                 <Footer />
               </main>
             }
