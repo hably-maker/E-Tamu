@@ -46,9 +46,24 @@ export default function VisitChart({ chartMode, setChartMode, daily, weekly, mon
   }, [dataset])
 
   const chartHeight = 220
+  const points = useMemo(() => {
+    const n = dataset.length
+    if (n === 0) return []
+    return dataset.map((d, i) => {
+      const count = Number(d.count) || 0
+      const x = n === 1 ? 50 : (i / (n - 1)) * 100
+      const y = 100 - (count / max) * 100
+      return { x, y, count, label: d.label }
+    })
+  }, [dataset, max])
+
+  const linePath = points.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ')
+  const areaPath = points.length > 0
+    ? `${linePath} L ${points[points.length - 1].x} 100 L ${points[0].x} 100 Z`
+    : ''
 
   return (
-    <div className="glass-card rounded-xl p-6 mb-8 shadow-sm overflow-hidden">
+    <div className="glass-card rounded-xl p-6 mb-8 shadow-sm">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between mb-6">
         <div className="min-w-0">
           <p className="font-label-sm text-label-sm text-secondary tracking-[0.08em] uppercase mb-1">
@@ -122,49 +137,61 @@ export default function VisitChart({ chartMode, setChartMode, daily, weekly, mon
                 ))}
               </div>
 
-              <div className="absolute inset-0 flex items-end gap-2 sm:gap-3 md:gap-4 px-1">
-                {dataset.map((d, i) => {
-                  const count = Number(d.count) || 0
-                  const heightPct = max > 0 ? (count / max) * 100 : 0
-                  const isActive = activeIndex === i
-                  const isPeak = count === peak && peak > 0
+              <svg
+                className="absolute inset-0 w-full h-full overflow-visible"
+                viewBox={`0 0 100 100`}
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id="visitAreaGradient" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="currentColor" stopOpacity="0.25" />
+                    <stop offset="100%" stopColor="currentColor" stopOpacity="0.02" />
+                  </linearGradient>
+                </defs>
+                {areaPath && <path d={areaPath} fill="url(#visitAreaGradient)" className="text-secondary" />}
+                {linePath && (
+                  <path
+                    d={linePath}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    vectorEffect="non-scaling-stroke"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="text-secondary"
+                  />
+                )}
+              </svg>
 
+              <div className="absolute inset-0">
+                {points.map((p, i) => {
+                  const isActive = activeIndex === i
                   return (
                     <div
-                      key={`${d.label}-${i}`}
-                      className="flex-1 min-w-0 h-full flex flex-col justify-end items-center group"
+                      key={`${p.label}-${i}`}
+                      className="absolute"
+                      style={{ left: `${p.x}%`, top: `${p.y}%`, transform: 'translate(-50%, -50%)' }}
                       onMouseEnter={() => setActiveIndex(i)}
                       onMouseLeave={() => setActiveIndex(null)}
                     >
-                      <div className="relative w-full h-full flex items-end justify-center">
+                      <button
+                        type="button"
+                        onFocus={() => setActiveIndex(i)}
+                        onBlur={() => setActiveIndex(null)}
+                        className="relative flex items-center justify-center w-8 h-8 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary/50 rounded-full"
+                        aria-label={`${p.label}: ${p.count} kunjungan`}
+                      >
+                        <span className={`block rounded-full border-2 border-secondary bg-surface transition-all ${isActive ? 'w-3.5 h-3.5 bg-secondary' : 'w-2.5 h-2.5'}`} />
                         <div
-                          className={`absolute left-1/2 -translate-x-1/2 -top-1 z-10 px-2.5 py-1.5 rounded-lg bg-inverse-surface text-inverse-on-surface shadow-sm transition-all duration-200 pointer-events-none ${
+                          className={`absolute left-1/2 -translate-x-1/2 bottom-full mb-3 z-10 px-2.5 py-1.5 rounded-lg bg-inverse-surface text-inverse-on-surface shadow-sm transition-all duration-200 pointer-events-none ${
                             isActive ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1'
                           }`}
                         >
-                          <p className="font-label-sm text-label-sm font-bold whitespace-nowrap leading-none">{count} kunjungan</p>
-                          <p className="font-label-sm text-label-sm opacity-80 whitespace-nowrap leading-none mt-1">{d.label}</p>
+                          <p className="font-label-sm text-label-sm font-bold whitespace-nowrap leading-none">{p.count} kunjungan</p>
+                          <p className="font-label-sm text-label-sm opacity-80 whitespace-nowrap leading-none mt-1">{p.label}</p>
                         </div>
-
-                        <button
-                          type="button"
-                          onFocus={() => setActiveIndex(i)}
-                          onBlur={() => setActiveIndex(null)}
-                          className="w-full max-w-[56px] h-full flex items-end justify-center rounded-t-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary/50"
-                          aria-label={`${d.label}: ${count} kunjungan`}
-                        >
-                          <span
-                            className={`w-full rounded-t-xl transition-all duration-500 ease-out ${
-                              isPeak ? 'bg-secondary' : 'bg-secondary/75 group-hover:bg-secondary'
-                            } ${isActive ? 'bg-secondary' : ''}`}
-                            style={{
-                              height: `${heightPct}%`,
-                              minHeight: count > 0 ? '10px' : '2px',
-                              opacity: count === 0 ? 0.35 : 1
-                            }}
-                          />
-                        </button>
-                      </div>
+                      </button>
                     </div>
                   )
                 })}
