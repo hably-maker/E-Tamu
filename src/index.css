@@ -110,6 +110,213 @@ body {
   background-size: 32px 32px;
 }
 
+/* Beranda: rapikan kartu hero pada notebook dengan tinggi layar pendek */
+@media (min-width: 768px) and (max-height: 820px) {
+  .hero-section .hero-card {
+    min-height: 0;
+    padding-top: 28px;
+    padding-bottom: 28px;
+    gap: 14px;
+  }
+  .hero-card .hero-heading { font-size: 44px; }
+  .hero-card .hero-desc { font-size: 17px; line-height: 1.5; }
+  .hero-card .hero-stats > div > span:first-child { font-size: 36px; }
+}
+
+@media (min-width: 768px) and (max-height: 740px) {
+  .hero-section { min-height: 0; }
+  .hero-section .hero-card {
+    padding-top: 18px;
+    padding-bottom: 18px;
+    gap: 10px;
+  }
+  .hero-card .hero-heading { font-size: 36px; }
+  .hero-card .hero-desc { font-size: 16px; line-height: 1.45; }
+  .hero-card .hero-stats > div > span:first-child { font-size: 32px; }
+  .hero-card .hero-actions a,
+  .hero-card .hero-actions > div { padding-top: 12px; padding-bottom: 12px; }
+}
+
+@media (min-width: 768px) and (max-height: 680px) {
+  .hero-section .hero-card {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    gap: 8px;
+  }
+  .hero-card .hero-heading { font-size: 30px; }
+  .hero-card .hero-desc { font-size: 15px; line-height: 1.4; }
+  .hero-card .hero-actions a,
+  .hero-card .hero-actions > div { padding-top: 10px; padding-bottom: 10px; }
+}
+
+/* Form pengunjung: khusus desktop dengan tinggi layar pendek, rapikan
+   vertikal agar konten + footer muat tanpa scroll yang tidak perlu. */
+@media (min-width: 768px) and (max-height: 820px) {
+  .registration-page .registration-main {
+    padding-top: 72px;
+    padding-bottom: 0;
+  }
+  .registration-page .form-shell {
+    padding: 18px 20px;
+  }
+  .registration-page .form-heading {
+    margin-bottom: 10px;
+  }
+  .registration-page .registration-form > * + * {
+    margin-top: 10px;
+  }
+  .registration-page .field-grid {
+    gap: 10px;
+  }
+  .registration-page .field-box {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .registration-page .registration-input {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  .registration-page footer {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+}
+
+/* Layar desktop sempit & pendek (mis. 1024x768): butuh sedikit tambahan */
+@media (min-width: 768px) and (max-width: 1279px) and (max-height: 820px) {
+  .registration-page .registration-main {
+    padding-top: 64px;
+  }
+  .registration-page .form-shell {
+    padding: 14px 18px;
+  }
+  .registration-page .registration-form > * + * {
+    margin-top: 8px;
+  }
+}
+
+/* Viewport desktop pendek (tinggi effective browser sering < tinggi layar) */
+@media (min-width: 768px) and (max-height: 740px) {
+  .registration-page .registration-main {
+    padding-top: 56px;
+  }
+  .registration-page .form-shell {
+    padding: 12px 16px;
+  }
+  .registration-page .form-heading {
+    margin-bottom: 6px;
+  }
+  .registration-page .registration-form > * + * {
+    margin-top: 6px;
+  }
+  .registration-page .field-box {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  .registration-page .registration-input {
+    padding-top: 9px;
+    padding-bottom: 9px;
+  }
+  .registration-page footer {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+}
+
+/* Lebih pendek lagi: rapatkan maksimal tanpa mengecilkan font input */
+/* Tablet/landscape sempit: buang sisa scroll 1-2px akibat pembulatan */
+@media (min-width: 768px) and (max-width: 1023px) and (max-height: 740px) {
+  .registration-page footer {
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+}
+
+@media (min-width: 768px) and (max-height: 690px) {
+  .registration-page .registration-main {
+    padding-top: 52px;
+  }
+  .registration-page .form-shell {
+    padding: 10px 14px;
+  }
+  .registration-page .form-heading {
+    margin-bottom: 4px;
+  }
+  .registration-page .form-heading h1 {
+    font-size: 30px;
+  }
+  .registration-page .form-heading p {
+    display: none;
+  }
+  .registration-page .registration-form > * + * {
+    margin-top: 5px;
+  }
+  .registration-page .field-box {
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+  .registration-page .registration-input {
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+  .registration-page footer {
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+}
+
+/* Desktop/tablet sangat pendek: rapatkan maksimal, teks input tetap terbaca */
+@media (min-width: 768px) and (max-height: 620px) {
+  .registration-page .registration-main {
+    padding-top: 48px;
+  }
+  .registration-page .form-shell {
+    padding: 8px 12px;
+  }
+  .registration-page .form-heading .form-badge {
+    display: none;
+  }
+  .registration-page .form-heading h1 {
+    font-size: 28px;
+  }
+  .registration-page .registration-form > * + * {
+    margin-top: 4px;
+  }
+  .registration-page .field-grid {
+    gap: 8px;
+  }
+  .registration-page .field-box {
+    padding-top: 3px;
+    padding-bottom: 3px;
+  }
+  .registration-page .registration-input {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  .registration-page footer {
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+}
+
+/* Jendela sangat pendek: buang sisa scroll kecil pada form */
+@media (min-width: 768px) and (max-height: 560px) {
+  .registration-page .registration-main {
+    padding-top: 38px;
+  }
+  .registration-page .form-shell {
+    padding: 6px 12px;
+  }
+  .registration-page .registration-input {
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+  .registration-page footer {
+    padding-top: 2px;
+    padding-bottom: 2px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tilt-card, .lift-card, .scene-3d .layer-3d, .floating-orb, .reveal-up {
     transition: none !important;

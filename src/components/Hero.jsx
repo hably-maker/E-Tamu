@@ -46,8 +46,8 @@ export default function Hero() {
   })
 
   return (
-    <section className="relative min-h-[640px] lg:h-full flex items-center overflow-hidden bg-primary-container">
-      <div className="absolute inset-0 z-0">
+    <section className="hero-section relative min-h-[640px] lg:min-h-full lg:flex-1 flex items-center overflow-x-clip bg-primary-container">
+      <div className="absolute inset-0 z-0 overflow-hidden">
         <div
           className={`w-full h-full bg-cover brightness-[0.62] transition-opacity duration-700 ${
             loading ? 'opacity-0' : 'opacity-100'
@@ -86,13 +86,13 @@ export default function Hero() {
         </div>
 
         <div className="lg:col-span-9 flex justify-end h-full items-center">
-          <div className="max-w-4xl w-full glass-card p-8 md:p-12 lg:px-14 lg:py-14 lg:min-h-[600px] flex flex-col justify-center gap-5 rounded-3xl reveal-up" style={{ boxShadow: '0 30px 80px rgba(0,0,0,0.22), 0 10px 24px rgba(0,0,0,0.10)' }}>
-            <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-secondary/10 text-secondary border border-secondary/15 w-fit">
+          <div className="hero-card max-w-4xl w-full glass-card p-8 md:p-12 lg:px-14 lg:py-12 xl:py-14 xl:min-h-[600px] flex flex-col justify-center gap-5 rounded-3xl reveal-up" style={{ boxShadow: '0 30px 80px rgba(0,0,0,0.22), 0 10px 24px rgba(0,0,0,0.10)' }}>
+            <div className="hero-badge inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-secondary/10 text-secondary border border-secondary/15 w-fit">
               <span className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
               <span className="text-base font-medium tracking-wide">Sistem Buku Tamu Digital</span>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between w-full gap-6">
+            <div className="hero-stats flex flex-wrap items-center justify-between w-full gap-6">
               <div className="flex flex-col">
                 <span className="md:text-[44px] font-bold text-on-surface tabular-nums leading-none">
                   {time}
@@ -112,14 +112,14 @@ export default function Hero() {
               </div>
             </div>
 
-            <h1 className="font-headline-xl text-[44px] md:text-[62px] text-on-surface leading-[1.08] tracking-[-0.03em]">
+            <h1 className="hero-heading font-headline-xl text-[44px] md:text-[62px] text-on-surface leading-[1.08] tracking-[-0.03em]">
               Selamat Datang di{' '}
               <span className="text-secondary">SIKATAMA</span>
             </h1>
-            <p className="text-[19px] md:text-[20px] text-on-surface-variant w-full leading-[1.7]">
+            <p className="hero-desc text-[19px] md:text-[20px] text-on-surface-variant w-full leading-[1.7]">
               <span className="font-semibold text-on-surface">SIKATAMA (Sistem Informasi Kunjungan dan Administrasi Tamu Pengadilan Militer Utama)</span> merupakan sistem buku tamu digital untuk pencatatan kunjungan yang tertib, transparan, dan mudah dipantau secara real-time.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4">
+            <div className="hero-actions flex flex-col sm:flex-row gap-4">
               <Link
                 to="/pengunjung"
                 className="px-9 py-[18px] bg-secondary text-on-primary rounded-xl text-[17px] font-semibold shadow-[0_12px_24px_rgba(0,106,97,0.28)] hover:shadow-[0_18px_34px_rgba(0,106,97,0.34)] hover:-translate-y-1 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
