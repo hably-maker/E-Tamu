@@ -146,7 +146,7 @@ create or replace function public.public_employees_list()
 returns table (
   id uuid,
   full_name text,
-  position text,
+  "position" text,
   rank text,
   sort_order int
 )
@@ -155,7 +155,7 @@ stable
 security definer
 set search_path = public
 as $$
-  select e.id, e.full_name, e.position, e.rank, e.sort_order
+  select e.id, e.full_name, e."position", e.rank, e.sort_order
   from public.employees e
   order by e.sort_order asc nulls last, e.full_name asc;
 $$;
