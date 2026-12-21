@@ -10,7 +10,7 @@ function ResetPasswordDialog({ target, onClose, onSubmit, saving, error }) {
 
   return (
     <div className="fixed inset-0 z-[200] bg-black/40 flex items-center justify-center p-4">
-      <div className="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-2xl w-full max-w-md p-md md:p-lg">
+      <div className="glass-float rounded-2xl w-full max-w-md p-md md:p-lg">
         <h4 className="font-headline-md text-headline-md text-on-surface mb-base">
           Reset Kata Sandi
         </h4>
@@ -93,7 +93,7 @@ export default function AdminsTab({
     <>
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
-          <h2 className="font-headline-lg text-headline-lg text-primary tracking-tight">
+          <h2 className="font-headline-lg text-headline-lg text-on-surface tracking-tight">
             Kelola Admin
           </h2>
           <p className="font-body-md text-body-md text-on-surface-variant">

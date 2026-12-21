@@ -76,8 +76,8 @@ export default function AdminProfile() {
   }
 
   return (
-    <div className="min-h-screen bg-surface text-on-surface flex flex-col">
-      <header className="bg-surface-container-low border-b border-outline-variant px-4 md:px-8 py-4 flex items-center justify-between">
+    <div className="admin-canvas min-h-screen text-on-surface flex flex-col">
+      <header className="glass-main border-b border-white/60 px-4 md:px-8 py-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <Icon name="account_circle" className="text-[28px] text-secondary" />
           <div>
@@ -122,7 +122,7 @@ export default function AdminProfile() {
           </div>
         )}
 
-        <section className="bg-surface-container-lowest p-md md:p-lg rounded-xl border border-outline-variant mb-md">
+        <section className="glass-card p-md md:p-lg rounded-2xl mb-md">
           <h2 className="font-headline-sm text-headline-sm text-on-surface mb-base">
             Informasi Akun
           </h2>
@@ -162,7 +162,7 @@ export default function AdminProfile() {
           </div>
         </section>
 
-        <section className="bg-surface-container-lowest p-md md:p-lg rounded-xl border border-outline-variant">
+        <section className="glass-card p-md md:p-lg rounded-2xl">
           <h2 className="font-headline-sm text-headline-sm text-on-surface mb-base">
             Ubah Kata Sandi
           </h2>
@@ -179,7 +179,7 @@ export default function AdminProfile() {
                   required
                   value={oldPassword}
                   onChange={(e) => setOldPassword(e.target.value)}
-                  className="w-full px-4 py-3 rounded-lg border border-outline bg-surface-bright focus:ring-2 focus:ring-secondary focus:border-secondary transition-all font-body-md text-body-md"
+                  className="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface/90 focus:ring-2 focus:ring-secondary/25 focus:border-secondary/60 transition-all font-body-md text-body-md"
                   placeholder="Masukkan kata sandi lama"
                 />
               </div>
@@ -196,7 +196,7 @@ export default function AdminProfile() {
                 minLength={6}
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                className="w-full px-4 py-3 rounded-lg border border-outline bg-surface-bright focus:ring-2 focus:ring-secondary focus:border-secondary transition-all font-body-md text-body-md"
+                className="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface/90 focus:ring-2 focus:ring-secondary/25 focus:border-secondary/60 transition-all font-body-md text-body-md"
                 placeholder="Minimal 6 karakter"
               />
             </div>
@@ -212,7 +212,7 @@ export default function AdminProfile() {
                 minLength={6}
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
-                className="w-full px-4 py-3 rounded-lg border border-outline bg-surface-bright focus:ring-2 focus:ring-secondary focus:border-secondary transition-all font-body-md text-body-md"
+                className="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface/90 focus:ring-2 focus:ring-secondary/25 focus:border-secondary/60 transition-all font-body-md text-body-md"
                 placeholder="Ulangi kata sandi baru"
               />
             </div>

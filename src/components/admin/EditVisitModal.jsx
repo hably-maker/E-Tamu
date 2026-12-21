@@ -13,7 +13,7 @@ export default function EditVisitModal({ form, setForm, employees, onClose, onSa
       aria-modal="true"
       aria-label="Edit Data Kunjungan"
     >
-      <div className="w-full max-w-lg bg-surface-container-lowest rounded-2xl border border-outline-variant shadow-xl p-6">
+      <div className="w-full max-w-lg glass-float rounded-2xl p-6">
         <div className="flex items-center justify-between mb-6">
           <h3 className="font-headline-md text-headline-md text-on-surface">Edit Data Kunjungan</h3>
           <button

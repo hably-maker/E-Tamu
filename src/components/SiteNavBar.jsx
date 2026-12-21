@@ -31,8 +31,8 @@ export default function SiteNavBar() {
     <>
       <header
         id="main-nav"
-        className={`fixed top-0 right-0 left-0 z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 border-b border-outline-variant shadow-sm transition-all ${
-          scrolled ? 'shadow-lg bg-white/95 backdrop-blur-md' : 'bg-surface'
+        className={`fixed top-0 right-0 left-0 z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 border-b border-white/60 transition-all ${
+          scrolled ? 'glass-float shadow-lg' : 'glass-main'
         }`}
       >
         <div className="flex items-center gap-3">
@@ -77,7 +77,7 @@ export default function SiteNavBar() {
         <div className="flex items-center">
           <Link
             to="/login"
-            className="bg-secondary text-on-primary px-4 py-2 rounded-lg font-label-md hover:opacity-90 active:scale-95 transition-all flex items-center gap-2"
+            className="bg-secondary text-on-primary px-4 py-2 rounded-lg font-label-md hover:opacity-90 hover:-translate-y-0.5 active:scale-95 transition-all flex items-center gap-2 shadow-[0_8px_18px_rgba(0,106,97,0.22)]"
           >
             <Icon name="login" className="text-[18px]" />
             <span className="hidden sm:inline">Login Admin</span>
@@ -93,7 +93,7 @@ export default function SiteNavBar() {
       )}
 
       <aside
-        className={`fixed left-0 top-0 h-full z-50 bg-surface-container-lowest border-r border-outline-variant w-64 flex flex-col transition-transform duration-300 lg:hidden ${
+        className={`fixed left-0 top-0 h-full z-50 bg-surface-container-lowest/95 backdrop-blur-xl border-r border-white/60 w-64 flex flex-col transition-transform duration-300 lg:hidden ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >

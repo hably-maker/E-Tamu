@@ -99,9 +99,12 @@ export default function TvDisplay() {
   }, [])
 
   return (
-    <div className="bg-primary-container text-on-primary-fixed overflow-hidden h-screen flex flex-col font-body-md">
+    <div
+      className="bg-primary-container text-on-primary-fixed overflow-hidden h-screen flex flex-col font-body-md"
+      style={{ backgroundImage: 'radial-gradient(circle at 12% 0%, rgba(230,141,128,0.16), transparent 42%), radial-gradient(circle at 88% 100%, rgba(0,106,97,0.20), transparent 46%)' }}
+    >
       {/* Header */}
-      <header className="h-32 flex items-center justify-between px-xl bg-primary-container border-b border-primary shadow-2xl relative z-10">
+      <header className="h-32 flex items-center justify-between px-xl bg-primary-container/80 backdrop-blur-md border-b border-white/10 shadow-2xl relative z-10">
         <div className="flex items-center gap-md">
           <div className="w-16 h-16 bg-secondary rounded-lg flex items-center justify-center shadow-lg">
             <Icon name="security" className="text-on-secondary text-5xl" />
@@ -135,7 +138,7 @@ export default function TvDisplay() {
               UPDATE LANGSUNG
             </div>
           </div>
-          <div className="flex-1 glass-card rounded-xl overflow-hidden shadow-inner">
+          <div className="flex-1 tv-glass rounded-xl overflow-hidden shadow-inner">
             <table className="w-full text-left border-collapse">
               <thead className="bg-surface-container-highest/10 sticky top-0">
                 <tr>
@@ -185,7 +188,7 @@ export default function TvDisplay() {
 
         {/* Right: stats */}
         <aside className="col-span-4 flex flex-col gap-lg">
-          <div className="glass-card p-lg rounded-xl flex flex-col justify-between h-1/2 border-l-4 border-secondary">
+          <div className="tv-glass p-lg rounded-xl flex flex-col justify-between h-1/2 border-l-4 border-secondary">
             <div className="flex justify-between items-start">
               <span className="font-label-md text-on-primary-container uppercase tracking-widest">
                 Pengunjung Hari Ini
@@ -203,7 +206,7 @@ export default function TvDisplay() {
             </div>
           </div>
 
-          <div className="glass-card p-lg rounded-xl flex flex-col justify-between h-1/2 border-l-4 border-secondary-container">
+          <div className="tv-glass p-lg rounded-xl flex flex-col justify-between h-1/2 border-l-4 border-secondary-container">
             <div className="flex justify-between items-start">
               <span className="font-label-md text-on-primary-container uppercase tracking-widest">
                 Status Terminal

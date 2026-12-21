@@ -26,14 +26,14 @@ export default function AdminLogin() {
   }
 
   return (
-    <main className="min-h-screen flex items-center justify-center px-margin-mobile bg-surface relative overflow-hidden">
+    <main className="min-h-screen flex items-center justify-center px-margin-mobile relative overflow-hidden" style={{ background: 'radial-gradient(circle at 12% 10%, rgba(230,141,128,0.12), transparent 36%), radial-gradient(circle at 88% 85%, rgba(0,106,97,0.08), transparent 36%), #f7f4f0' }}>
       <div className="absolute inset-0 pointer-events-none">
-        <div className="floating-orb" style={{ width: 320, height: 320, right: '-60px', top: '8%', background: 'radial-gradient(circle at 30% 30%, rgba(134,242,228,0.45), rgba(0,106,97,0.05) 60%, transparent 72%)' }} />
-        <div className="floating-orb orb-alt" style={{ width: 260, height: 260, left: '-40px', bottom: '10%', background: 'radial-gradient(circle at 30% 30%, rgba(19,27,46,0.12), rgba(19,27,46,0.01) 65%, transparent 74%)' }} />
+        <div className="floating-orb" style={{ width: 320, height: 320, right: '-60px', top: '8%', background: 'radial-gradient(circle at 30% 30%, rgba(230,141,128,0.38), rgba(183,125,122,0.05) 60%, transparent 72%)' }} />
+        <div className="floating-orb orb-alt" style={{ width: 260, height: 260, left: '-40px', bottom: '10%', background: 'radial-gradient(circle at 30% 30%, rgba(0,106,97,0.18), rgba(0,106,97,0.01) 65%, transparent 74%)' }} />
       </div>
-      <div className="w-full max-w-md bg-surface-container-lowest/95 rounded-3xl border border-outline-variant/70 shadow-[0_24px_60px_rgba(15,23,42,0.12)] p-10 relative backdrop-blur-sm reveal-up">
+      <div className="w-full max-w-md glass-float glass-panel-transition reveal-stagger rounded-3xl p-10 relative">
         <div className="flex items-center gap-3 mb-8">
-          <div className="w-12 h-12 bg-secondary text-on-primary rounded-xl flex items-center justify-center">
+          <div className="w-12 h-12 bg-secondary text-on-primary rounded-xl flex items-center justify-center shadow-[0_8px_18px_rgba(0,106,97,0.24)]">
             <Icon name="lock" />
           </div>
           <div>
@@ -61,7 +61,7 @@ export default function AdminLogin() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-lg border border-outline-variant bg-surface px-4 py-2.5 text-body-md focus:outline-none focus:ring-2 focus:ring-secondary"
+              className="w-full rounded-lg border border-outline-variant bg-surface/90 px-4 py-2.5 text-body-md focus:outline-none focus:ring-2 focus:ring-secondary/25 focus:border-secondary/60"
               placeholder="admin@kantor.go.id"
             />
           </div>
@@ -74,7 +74,7 @@ export default function AdminLogin() {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-lg border border-outline-variant bg-surface px-4 py-2.5 text-body-md focus:outline-none focus:ring-2 focus:ring-secondary"
+              className="w-full rounded-lg border border-outline-variant bg-surface/90 px-4 py-2.5 text-body-md focus:outline-none focus:ring-2 focus:ring-secondary/25 focus:border-secondary/60"
               placeholder="••••••••"
             />
           </div>

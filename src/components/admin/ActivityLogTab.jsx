@@ -10,7 +10,7 @@ export default function ActivityLogTab({ logs, logOnlyMine, onToggleOnlyMine, lo
     <>
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
-          <h2 className="font-headline-lg text-headline-lg text-primary tracking-tight">
+          <h2 className="font-headline-lg text-headline-lg text-on-surface tracking-tight">
             Log Aktivitas
           </h2>
           <p className="font-body-md text-body-md text-on-surface-variant">

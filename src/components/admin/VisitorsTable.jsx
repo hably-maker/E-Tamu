@@ -15,6 +15,7 @@ export default function VisitorsTable({
   notice,
   totalVisits,
   page,
+  pageSize = 20,
   totalPages,
   onPageChange,
   onEdit,
@@ -96,13 +97,14 @@ export default function VisitorsTable({
         </div>
       </div>
 
-      <div className="overflow-x-auto">
+      <div className="hidden md:block overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead className="bg-surface-container-low">
             <tr>
+              <th className={`${TH} w-14`}>No</th>
               <th className={TH}>Nama Pengunjung</th>
               <th className={TH}>No. Telepon</th>
-              <th className={`${TH} min-w-[180px]`}>Tujuan (Yang Ditemui)</th>
+              <th className={`${TH} min-w-[150px]`}>Tujuan (Yang Ditemui)</th>
               <th className={TH}>Keperluan</th>
               <th className={TH}>Catatan</th>
               <th className={TH}>Tanggal</th>
@@ -113,7 +115,7 @@ export default function VisitorsTable({
           <tbody className="divide-y divide-outline-variant/50">
             {visits.length === 0 && (
               <tr>
-                <td colSpan={8} className="px-6 py-8 text-center text-on-surface-variant">
+                <td colSpan={9} className="px-6 py-8 text-center text-on-surface-variant">
                   {visitsLoading
                     ? 'Memuat data...'
                     : hasVisitFilter
@@ -122,8 +124,11 @@ export default function VisitorsTable({
                 </td>
               </tr>
             )}
-            {visits.map((v) => (
+            {visits.map((v, i) => (
               <tr key={v.id} className="hover:bg-surface-container-low transition-colors">
+                <td className="px-6 py-4 font-body-md text-body-md text-on-surface-variant tabular-nums">
+                  {totalVisits - ((page - 1) * pageSize + i)}
+                </td>
                 <td className="px-6 py-4">
                   <div className="flex items-center gap-3">
                     <div className="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center font-bold text-secondary">
@@ -142,18 +147,18 @@ export default function VisitorsTable({
                 <td className="px-6 py-4 font-body-md text-body-md text-on-surface-variant">
                   {v.visitors?.phone || '-'}
                 </td>
-                <td className="px-6 py-4 align-top min-w-[180px]" title={v.employees?.full_name || v.destination_text || 'Lobi'}>
+                <td className="px-6 py-4 align-top" title={v.employees?.full_name || v.destination_text || 'Lobi'}>
                   <div className="flex flex-col gap-0.5">
-                    <span className="font-label-md text-label-md text-on-surface font-bold whitespace-nowrap">
+                    <span className="font-label-md text-label-md text-on-surface font-bold">
                       {v.employees?.full_name || v.destination_text || 'Lobi'}
                     </span>
                     {v.employees?.rank && (
-                      <span className="text-[12px] text-on-surface-variant whitespace-nowrap">
+                      <span className="text-[12px] text-on-surface-variant">
                         {v.employees.rank}
                       </span>
                     )}
                     {v.employees?.position && (
-                      <span className="text-[12px] text-on-surface-variant whitespace-nowrap">
+                      <span className="text-[12px] text-on-surface-variant">
                         {v.employees.position}
                       </span>
                     )}
@@ -165,7 +170,7 @@ export default function VisitorsTable({
                 <td className="px-6 py-4 font-body-md text-body-md text-on-surface-variant">
                   {purposeLabel(v.purpose)}
                 </td>
-                <td className="px-6 py-4 font-body-md text-body-md text-on-surface-variant max-w-xs truncate" title={v.remarks || '-'}>
+                <td className="px-6 py-4 font-body-md text-body-md text-on-surface-variant max-w-[12rem] truncate" title={v.remarks || '-'}>
                   {v.remarks || '-'}
                 </td>
                 <td className="px-6 py-4 font-body-md text-body-md text-on-surface-variant whitespace-nowrap">
@@ -197,6 +202,85 @@ export default function VisitorsTable({
             ))}
           </tbody>
         </table>
+      </div>
+
+      {/* Tampilan HP: kartu ringkas (tanpa scroll horizontal) */}
+      <div className="md:hidden divide-y divide-outline-variant/50">
+        {visits.length === 0 && (
+          <div className="px-4 py-8 text-center text-on-surface-variant">
+            {visitsLoading
+              ? 'Memuat data...'
+              : hasVisitFilter
+                ? 'Tidak ada kunjungan yang cocok dengan filter/pencarian.'
+                : 'Belum ada data kunjungan.'}
+          </div>
+        )}
+        {visits.map((v, i) => (
+          <div key={v.id} className="p-4">
+            <div className="flex items-start gap-3">
+              <div className="w-9 h-9 rounded-full bg-surface-container-highest flex items-center justify-center font-bold text-secondary shrink-0">
+                {initials(v.visitors?.full_name || '?')}
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="font-label-md text-label-md font-bold text-on-surface truncate">
+                      {v.visitors?.full_name || '-'}
+                    </p>
+                    <p className="text-[12px] text-on-surface-variant truncate">
+                      {v.visitors?.organization || v.visitors?.phone || '-'}
+                    </p>
+                  </div>
+                  <span className="shrink-0 text-[12px] font-semibold text-on-surface-variant tabular-nums">
+                    No. {totalVisits - ((page - 1) * pageSize + i)}
+                  </span>
+                </div>
+
+                <div className="mt-2 grid grid-cols-1 gap-1 text-[13px]">
+                  <div className="flex gap-1.5">
+                    <span className="text-on-surface-variant/70 shrink-0">Tujuan:</span>
+                    <span className="text-on-surface font-medium break-words">
+                      {v.employees?.full_name || v.destination_text || 'Lobi'}
+                    </span>
+                  </div>
+                  <div className="flex gap-1.5">
+                    <span className="text-on-surface-variant/70 shrink-0">Keperluan:</span>
+                    <span className="text-on-surface">{purposeLabel(v.purpose)}</span>
+                  </div>
+                  {v.remarks && (
+                    <div className="flex gap-1.5">
+                      <span className="text-on-surface-variant/70 shrink-0">Catatan:</span>
+                      <span className="text-on-surface truncate">{v.remarks}</span>
+                    </div>
+                  )}
+                </div>
+
+                <div className="mt-2 flex items-center justify-between gap-2">
+                  <span className="text-[12px] text-on-surface-variant whitespace-nowrap">
+                    {formatDate(v.check_in_at)} · {formatTime(v.check_in_at)}
+                  </span>
+                  <div className="flex items-center gap-1">
+                    <button
+                      onClick={() => onEdit(v)}
+                      className="w-9 h-9 flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-secondary active:scale-95 transition-all"
+                      title="Edit"
+                    >
+                      <Icon name="edit" className="text-[18px]" />
+                    </button>
+                    <button
+                      onClick={() => onDelete(v.id)}
+                      disabled={deletingId === v.id}
+                      className="w-9 h-9 flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container active:scale-95 transition-all disabled:opacity-50"
+                      title="Hapus"
+                    >
+                      <Icon name="delete" className="text-[18px]" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
       </div>
 
       <div className="px-6 py-4 border-t border-outline-variant flex flex-col sm:flex-row items-center justify-between gap-3">

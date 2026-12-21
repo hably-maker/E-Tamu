@@ -959,7 +959,7 @@ export default function AdminDashboard() {
   }
 
   return (
-    <div className="bg-surface text-on-surface h-screen flex overflow-hidden">
+    <div className="admin-canvas text-on-surface h-screen flex overflow-hidden">
       {sidebarOpen && (
         <div
           className="fixed inset-0 z-40 bg-black/40 lg:hidden"
@@ -1013,6 +1013,7 @@ export default function AdminDashboard() {
                 notice,
                 totalVisits,
                 page,
+                pageSize: PAGE_SIZE,
                 totalPages,
                 onPageChange: handlePageChange,
                 onEdit: openEdit,

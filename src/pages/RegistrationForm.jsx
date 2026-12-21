@@ -15,7 +15,7 @@ const PURPOSE_OPTIONS = [
 ]
 
 const inputClass =
-  'registration-input w-full pl-11 pr-4 py-3.5 rounded-xl border border-slate-300/70 bg-white/75 backdrop-blur-md shadow-[0_1px_2px_rgba(15,23,42,0.04),inset_0_1px_0_rgba(255,255,255,0.95)] focus:ring-2 focus:ring-secondary/25 focus:border-secondary/60 focus:bg-white/90 transition-all text-base placeholder:text-slate-400 text-on-surface'
+  'registration-input w-full pl-11 pr-4 py-3.5 rounded-xl border border-outline-variant bg-white/80 backdrop-blur-md shadow-[0_1px_2px_rgba(74,57,48,0.05),inset_0_1px_0_rgba(255,255,255,0.95)] focus:ring-2 focus:ring-secondary/25 focus:border-secondary/60 focus:bg-white/95 transition-all text-base placeholder:text-outline text-on-surface'
 
 export default function RegistrationForm() {
   const [date, setDate] = useState('')
@@ -155,12 +155,12 @@ export default function RegistrationForm() {
   }
 
   return (
-    <div className="registration-page bg-[#eef6f8] text-on-surface min-h-screen lg:min-h-[100vh] flex flex-col relative overflow-x-clip">
+    <div className="registration-page bg-surface text-on-surface min-h-screen lg:min-h-[100vh] flex flex-col relative overflow-x-clip">
       {/* Glass backdrop */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_900px_500px_at_10%_0%,rgba(134,242,228,0.35),transparent_60%),radial-gradient(ellipse_700px_500px_at_90%_10%,rgba(187,225,251,0.45),transparent_60%),linear-gradient(180deg,#edf8f7_0%,#f6f9ff_45%,#eef3fb_100%)]" />
-        <div className="floating-orb" style={{ width: 420, height: 420, left: '-80px', top: '120px', background: 'radial-gradient(circle at 30% 30%, rgba(107,216,203,0.40), rgba(0,106,97,0.06) 60%, transparent 72%)', filter: 'blur(2px)' }} />
-        <div className="floating-orb orb-alt" style={{ width: 320, height: 320, right: '6%', top: '18%', background: 'radial-gradient(circle at 30% 30%, rgba(147,197,253,0.45), rgba(59,130,246,0.05) 60%, transparent 72%)', filter: 'blur(2px)' }} />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_900px_500px_at_10%_0%,rgba(230,141,128,0.14),transparent_60%),radial-gradient(ellipse_700px_500px_at_90%_10%,rgba(0,106,97,0.10),transparent_60%),linear-gradient(180deg,#f7f4f0_0%,#fdfbf8_50%,#f1ebe4_100%)]" />
+        <div className="floating-orb" style={{ width: 420, height: 420, left: '-80px', top: '120px', background: 'radial-gradient(circle at 30% 30%, rgba(230,141,128,0.28), rgba(183,125,122,0.06) 60%, transparent 72%)', filter: 'blur(2px)' }} />
+        <div className="floating-orb orb-alt" style={{ width: 320, height: 320, right: '6%', top: '18%', background: 'radial-gradient(circle at 30% 30%, rgba(0,106,97,0.20), rgba(0,106,97,0.03) 60%, transparent 72%)', filter: 'blur(2px)' }} />
         <div className="absolute -bottom-24 left-1/3 w-[520px] h-[520px] rounded-full bg-[radial-gradient(circle_at_30%_30%,rgba(255,255,255,0.9),rgba(255,255,255,0)_70%)] opacity-70" />
       </div>
 
@@ -184,7 +184,7 @@ export default function RegistrationForm() {
                 </div>
               </div>
               <div className="absolute inset-x-0 bottom-0 p-lg">
-                <div className="rounded-2xl bg-white/12 backdrop-blur-md border border-white/20 p-5 shadow-[0_10px_30px_rgba(0,0,0,0.12)]">
+                <div className="rounded-2xl bg-primary-container/25 backdrop-blur-xl border border-white/20 p-5 shadow-[0_10px_30px_rgba(42,33,28,0.16)]">
                   <h2 className="font-headline-lg text-headline-lg text-on-primary mb-sm">
                     Keamanan Ditingkatkan
                   </h2>
@@ -199,14 +199,14 @@ export default function RegistrationForm() {
 
           {/* Right: form */}
           <div className="lg:col-span-8">
-            <section className="form-shell relative overflow-hidden p-5 md:p-6 rounded-3xl border border-white/60 bg-white/45 backdrop-blur-xl shadow-[0_24px_70px_rgba(15,23,42,0.12),0_1px_0_rgba(255,255,255,0.8)_inset]">
-              <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.72)_0%,rgba(255,255,255,0.28)_45%,rgba(255,255,255,0.10)_100%)]" />
+            <section className="form-shell glass-float relative overflow-hidden p-5 md:p-6 rounded-3xl">
+              <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(255,251,247,0.70)_0%,rgba(255,251,247,0.25)_45%,rgba(255,251,247,0.08)_100%)]" />
               <div className="pointer-events-none absolute -top-24 -right-24 w-56 h-56 rounded-full bg-secondary/10 blur-3xl" />
-              <div className="pointer-events-none absolute -bottom-20 -left-16 w-48 h-48 rounded-full bg-sky-200/30 blur-3xl" />
+              <div className="pointer-events-none absolute -bottom-20 -left-16 w-48 h-48 rounded-full bg-warm-coral/20 blur-3xl" />
 
               <div className="form-heading relative mb-4 flex flex-col md:flex-row md:items-end md:justify-between gap-3">
                 <div>
-                  <div className="form-badge inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/55 border border-white/70 text-secondary mb-2 shadow-[0_4px_12px_rgba(15,23,42,0.04)] backdrop-blur-md">
+                  <div className="form-badge inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/70 border border-white/85 text-secondary mb-2 shadow-[0_4px_12px_rgba(74,57,48,0.06)] backdrop-blur-md">
                     <span className="w-1.5 h-1.5 rounded-full bg-secondary" />
                     <span className="font-label-sm text-label-sm tracking-wide">Formulir Kunjungan</span>
                   </div>
@@ -217,7 +217,7 @@ export default function RegistrationForm() {
                     Lengkapi data di bawah untuk mendaftarkan kunjungan Anda.
                   </p>
                 </div>
-                <div className="hidden md:flex items-center gap-3 text-[15px] text-on-surface-variant bg-white/40 border border-white/60 rounded-xl px-3.5 py-2.5 backdrop-blur-md">
+                <div className="hidden md:flex items-center gap-3 text-[15px] text-on-surface-variant bg-white/60 border border-white/80 rounded-xl px-3.5 py-2.5 backdrop-blur-md">
                   <span className="flex items-center gap-1.5"><Icon name="calendar_today" className="text-[18px] text-secondary" />{date}</span>
                   <span className="w-px h-4 bg-outline-variant/60" />
                   <span className="flex items-center gap-1.5"><Icon name="schedule" className="text-[18px] text-secondary" />{time}</span>
@@ -231,14 +231,14 @@ export default function RegistrationForm() {
               )}
 
               <div className="relative grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4 md:hidden">
-                <div className="bg-white/45 backdrop-blur-md px-3 py-2.5 rounded-xl border border-white/70 shadow-[0_8px_20px_rgba(15,23,42,0.04),inset_0_1px_0_rgba(255,255,255,0.9)]">
+                <div className="bg-white/60 backdrop-blur-md px-3 py-2.5 rounded-xl border border-white/80 shadow-[0_8px_20px_rgba(74,57,48,0.06),inset_0_1px_0_rgba(255,255,255,0.9)]">
                   <span className="font-label-sm text-xs text-on-surface-variant block mb-0.5">Tanggal Hari Ini</span>
                   <div className="flex items-center gap-2 text-on-surface">
                     <Icon name="calendar_today" className="text-[18px] text-secondary" />
                     <span className="text-base font-medium">{date}</span>
                   </div>
                 </div>
-                <div className="bg-white/45 backdrop-blur-md px-3 py-2.5 rounded-xl border border-white/70 shadow-[0_8px_20px_rgba(15,23,42,0.04),inset_0_1px_0_rgba(255,255,255,0.9)]">
+                <div className="bg-white/60 backdrop-blur-md px-3 py-2.5 rounded-xl border border-white/80 shadow-[0_8px_20px_rgba(74,57,48,0.06),inset_0_1px_0_rgba(255,255,255,0.9)]">
                   <span className="font-label-sm text-xs text-on-surface-variant block mb-0.5">Waktu Masuk</span>
                   <div className="flex items-center gap-2 text-on-surface">
                     <Icon name="schedule" className="text-[18px] text-secondary" />
@@ -262,7 +262,7 @@ export default function RegistrationForm() {
                   />
                 </div>
                 <div className="field-grid grid grid-cols-1 md:grid-cols-2 gap-3">
-                  <div className="field-box space-y-1.5 rounded-xl bg-white/35 border border-white/70 px-3 py-3 shadow-[0_4px_12px_rgba(15,23,42,0.03)]">
+                  <div className="field-box space-y-1.5 rounded-xl bg-white/55 border border-white/80 px-3 py-3 shadow-[0_4px_12px_rgba(74,57,48,0.05)]">
                     <label className="font-label-md text-base font-semibold text-on-surface" htmlFor="fullName">Nama Lengkap</label>
                     <div className="relative">
                       <Icon name="person" className="absolute left-3 top-1/2 -translate-y-1/2 text-secondary/70 text-[22px]" />
@@ -279,7 +279,7 @@ export default function RegistrationForm() {
                     </div>
                   </div>
 
-                  <div className="field-box space-y-1.5 rounded-xl bg-white/35 border border-white/70 px-3 py-3 shadow-[0_4px_12px_rgba(15,23,42,0.03)]">
+                  <div className="field-box space-y-1.5 rounded-xl bg-white/55 border border-white/80 px-3 py-3 shadow-[0_4px_12px_rgba(74,57,48,0.05)]">
                     <label className="font-label-md text-base font-semibold text-on-surface" htmlFor="phoneNumber">Nomor Telepon</label>
                     <div className="relative">
                       <Icon name="phone_iphone" className="absolute left-3 top-1/2 -translate-y-1/2 text-secondary/70 text-[22px]" />
@@ -298,7 +298,7 @@ export default function RegistrationForm() {
                 </div>
 
                 <div className="field-grid grid grid-cols-1 md:grid-cols-2 gap-3">
-                  <div className="field-box space-y-1.5 rounded-xl bg-white/35 border border-white/70 px-3 py-3 shadow-[0_4px_12px_rgba(15,23,42,0.03)]" ref={destRef}>
+                  <div className="field-box space-y-1.5 rounded-xl bg-white/55 border border-white/80 px-3 py-3 shadow-[0_4px_12px_rgba(74,57,48,0.05)]" ref={destRef}>
                     <label className="font-label-md text-base font-semibold text-on-surface" htmlFor="destInput">Tujuan (Yang Ditemui)</label>
                     <div className="relative">
                       <Icon name="badge" className="absolute left-3 top-1/2 -translate-y-1/2 text-secondary/70 text-[22px]" />
@@ -363,7 +363,7 @@ export default function RegistrationForm() {
                     )}
                   </div>
 
-                  <div className="field-box space-y-1.5 rounded-xl bg-white/35 border border-white/70 px-3 py-3 shadow-[0_4px_12px_rgba(15,23,42,0.03)]">
+                  <div className="field-box space-y-1.5 rounded-xl bg-white/55 border border-white/80 px-3 py-3 shadow-[0_4px_12px_rgba(74,57,48,0.05)]">
                     <label className="font-label-md text-base font-semibold text-on-surface" htmlFor="purpose">Keperluan</label>
                     <div className="relative">
                       <Icon name="business_center" className="absolute left-3 top-1/2 -translate-y-1/2 text-secondary/70 text-[22px]" />
@@ -399,14 +399,14 @@ export default function RegistrationForm() {
                   </div>
                 </div>
 
-                <div className="field-box space-y-1.5 rounded-xl bg-white/35 border border-white/70 px-3 py-3 shadow-[0_4px_12px_rgba(15,23,42,0.03)]">
+                <div className="field-box space-y-1.5 rounded-xl bg-white/55 border border-white/80 px-3 py-3 shadow-[0_4px_12px_rgba(74,57,48,0.05)]">
                   <label className="font-label-md text-base font-semibold text-on-surface" htmlFor="remarks">Keterangan <span className="text-on-surface-variant font-normal">(opsional)</span></label>
                   <textarea
                     id="remarks"
                     maxLength={500}
                     value={form.remarks}
                     onChange={update('remarks')}
-                    className="registration-input w-full px-4 py-3 rounded-xl border border-slate-300/70 bg-white/75 backdrop-blur-md shadow-[0_1px_2px_rgba(15,23,42,0.04),inset_0_1px_0_rgba(255,255,255,0.95)] focus:ring-2 focus:ring-secondary/25 focus:border-secondary/60 focus:bg-white/90 transition-all text-base placeholder:text-slate-400 text-on-surface"
+                    className="registration-input w-full px-4 py-3 rounded-xl border border-outline-variant bg-white/80 backdrop-blur-md shadow-[0_1px_2px_rgba(74,57,48,0.05),inset_0_1px_0_rgba(255,255,255,0.95)] focus:ring-2 focus:ring-secondary/25 focus:border-secondary/60 focus:bg-white/95 transition-all text-base placeholder:text-outline text-on-surface"
                     placeholder="Contoh: instansi asal, nomor surat, atau keperluan khusus"
                     rows="2"
                   />

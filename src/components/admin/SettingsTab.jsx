@@ -170,7 +170,7 @@ export default function SettingsTab({ settings, onChange, onSave, saving }) {
     <>
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
-          <h2 className="font-headline-lg text-headline-lg text-primary tracking-tight">
+          <h2 className="font-headline-lg text-headline-lg text-on-surface tracking-tight">
             Pengaturan Tampilan
           </h2>
           <p className="font-body-md text-body-md text-on-surface-variant">
@@ -231,7 +231,7 @@ export default function SettingsTab({ settings, onChange, onSave, saving }) {
 
       {modal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onClick={() => setModal(null)}>
-          <div className="bg-surface rounded-xl shadow-xl max-w-3xl w-full p-4 md:p-6 max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+          <div className="glass-float rounded-2xl max-w-3xl w-full p-4 md:p-6 max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-headline-md text-headline-md text-on-surface">
                 {modal.type === 'hero' ? 'Atur posisi — Background Beranda' : 'Atur posisi — Background Registrasi'}

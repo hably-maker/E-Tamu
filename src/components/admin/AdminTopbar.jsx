@@ -16,7 +16,7 @@ export default function AdminTopbar({
 }) {
   return (
     <header className="fixed top-0 right-0 left-0 lg:left-64 h-16 z-50">
-      <div className="h-full bg-surface border-b border-outline-variant shadow-sm flex justify-between items-center px-4 md:px-6 lg:px-margin-desktop">
+      <div className="h-full glass-main border-b border-white/60 flex justify-between items-center px-4 md:px-6 lg:px-margin-desktop">
         <div className="flex items-center gap-3">
           <button
             onClick={onToggleSidebar}
@@ -26,7 +26,7 @@ export default function AdminTopbar({
             <Icon name="menu" className="text-[22px]" />
           </button>
         </div>
-        <div className="flex items-center gap-3 border-l border-outline-variant pl-4 ml-auto">
+        <div className="flex items-center gap-3 border-l border-outline-variant/60 pl-4 ml-auto">
           <div className="text-right hidden sm:block">
             <p className="font-label-md text-label-md text-on-surface font-bold leading-tight">
               {profile?.full_name || 'Admin'}

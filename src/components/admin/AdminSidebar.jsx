@@ -21,7 +21,7 @@ export default function AdminSidebar({
 }) {
   return (
     <aside
-      className={`fixed left-0 top-0 h-full z-[60] bg-surface-container-lowest border-r border-outline-variant w-64 flex flex-col transition-transform duration-300 lg:translate-x-0 lg:static lg:z-40 lg:h-screen lg:sticky lg:top-0 ${
+      className={`fixed left-0 top-0 h-full z-[60] bg-surface-container-lowest/90 backdrop-blur-xl border-r border-white/60 w-64 flex flex-col transition-transform duration-300 lg:translate-x-0 lg:static lg:z-40 lg:h-screen lg:sticky lg:top-0 ${
         sidebarOpen ? 'translate-x-0' : '-translate-x-full'
       }`}
     >

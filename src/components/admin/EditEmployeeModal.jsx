@@ -12,7 +12,7 @@ export default function EditEmployeeModal({ form, setForm, onClose, onSave }) {
       aria-modal="true"
       aria-label="Edit Pegawai"
     >
-      <div className="w-full max-w-lg bg-surface-container-lowest rounded-2xl border border-outline-variant shadow-xl p-6">
+      <div className="w-full max-w-lg glass-float rounded-2xl p-6">
         <div className="flex items-center justify-between mb-6">
           <h3 className="font-headline-md text-headline-md text-on-surface">Edit Pegawai</h3>
           <button
