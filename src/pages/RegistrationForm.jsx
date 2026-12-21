@@ -25,7 +25,8 @@ export default function RegistrationForm() {
     phoneNumber: '',
     purpose: '',
     otherPurpose: '',
-    remarks: ''
+    remarks: '',
+    company: '' // honeypot anti-spam (harus tetap kosong)
   })
   const { settings, loading: settingsLoading } = useSiteSettings()
   const [employees, setEmployees] = useState([])
@@ -92,11 +93,12 @@ export default function RegistrationForm() {
 
   useEffect(() => {
     const load = async () => {
-      const { data } = await supabase
-        .from('employees')
-        .select('id, full_name, rank, position')
-        .order('full_name')
-      if (data) setEmployees(data)
+      const { data, error } = await supabase.rpc('public_employees_list')
+      if (error) {
+        console.error('Gagal memuat daftar pegawai:', error)
+        return
+      }
+      setEmployees(data || [])
     }
     load()
   }, [])
@@ -115,11 +117,12 @@ export default function RegistrationForm() {
         p_employee_id: destEmployeeId || null,
         p_destination_text: destOther ? destOtherText.trim() || null : null,
         p_purpose: form.purpose === 'other' ? form.otherPurpose.trim() : form.purpose,
-        p_remarks: form.remarks.trim() || null
+        p_remarks: form.remarks.trim() || null,
+        p_hp: form.company || null
       })
       if (error) throw error
 
-      setForm({ fullName: '', phoneNumber: '', purpose: '', otherPurpose: '', remarks: '' })
+      setForm({ fullName: '', phoneNumber: '', purpose: '', otherPurpose: '', remarks: '', company: '' })
       setDestInput('')
       setDestEmployeeId(null)
       setDestOther(false)
@@ -133,7 +136,16 @@ export default function RegistrationForm() {
         'Nama terlalu pendek.',
         'Format nomor telepon tidak valid.',
         'Tujuan kunjungan wajib diisi.',
-        'Keperluan wajib diisi.'
+        'Keperluan wajib diisi.',
+        'Nama lengkap wajib diisi.',
+        'Nama lengkap terlalu panjang (maks. 120 karakter).',
+        'Nomor telepon terlalu panjang (maks. 30 karakter).',
+        'Tujuan terlalu panjang (maks. 200 karakter).',
+        'Keperluan terlalu panjang (maks. 120 karakter).',
+        'Catatan terlalu panjang (maks. 1000 karakter).',
+        'Pegawai tujuan tidak ditemukan.',
+        'Pendaftaran terlalu sering. Coba lagi sebentar.',
+        'Permintaan tidak valid.'
       ])
       const msg = typeof err?.message === 'string' ? err.message.trim() : ''
       setError(safeMessages.has(msg) ? msg : 'Gagal menyimpan registrasi. Silakan coba lagi.')
@@ -236,6 +248,19 @@ export default function RegistrationForm() {
               </div>
 
               <form className="relative space-y-3" onSubmit={handleSubmit}>
+                {/* Honeypot anti-spam: jangan diisi manusia */}
+                <div className="absolute -left-[9999px] top-auto h-0 w-0 overflow-hidden" aria-hidden="true">
+                  <label htmlFor="company">Company</label>
+                  <input
+                    id="company"
+                    name="company"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={form.company}
+                    onChange={update('company')}
+                  />
+                </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <div className="space-y-1.5 rounded-xl bg-white/35 border border-white/70 px-3 py-3 shadow-[0_4px_12px_rgba(15,23,42,0.03)]">
                     <label className="font-label-md text-base font-semibold text-on-surface" htmlFor="fullName">Nama Lengkap</label>

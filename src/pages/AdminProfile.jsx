@@ -48,10 +48,7 @@ export default function AdminProfile() {
       const { error: updErr } = await supabase.auth.updateUser({ password: newPassword })
       if (updErr) throw updErr
 
-      const { error: profErr } = await supabase
-        .from('profiles')
-        .update({ must_change_password: false })
-        .eq('id', session.user.id)
+      const { error: profErr } = await supabase.rpc('clear_my_must_change_password')
       if (profErr) throw profErr
 
       // Segarkan profile di AuthContext, jika tidak must_change_password
