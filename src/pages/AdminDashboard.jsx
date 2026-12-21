@@ -85,7 +85,11 @@ export default function AdminDashboard() {
   const [searchResults, setSearchResults] = useState([])
   const [searchLoading, setSearchLoading] = useState(false)
   const searchDebounceRef = useRef(null)
-  const PAGE_SIZE = 20
+  // Ukuran halaman responsif: lebih ringkas di HP (10) daripada desktop (20)
+  const [pageSize, setPageSize] = useState(() =>
+    typeof window !== 'undefined' && window.innerWidth < 768 ? 10 : 20
+  )
+  const pageSizeRef = useRef(pageSize)
   const [page, setPage] = useState(1)
   const pageRef = useRef(page)
   const [totalVisits, setTotalVisits] = useState(0)
@@ -113,7 +117,7 @@ export default function AdminDashboard() {
 
     const { data, error } = await supabase.rpc('admin_visits_page', {
       p_page: pageToLoad,
-      p_page_size: PAGE_SIZE,
+      p_page_size: pageSizeRef.current,
       p_employee_id: pick('employeeId', employeeFilterRef.current !== 'all' ? employeeFilterRef.current : null),
       p_date_start: pick('dateStart', dateFilterStartRef.current || null),
       p_date_end: pick('dateEnd', dateFilterEndRef.current || null),
@@ -134,7 +138,7 @@ export default function AdminDashboard() {
       const result = data || {}
       const rows = result.rows || []
       const total = Number(result.total) || 0
-      const maxPage = Math.max(1, Math.ceil(total / PAGE_SIZE))
+      const maxPage = Math.max(1, Math.ceil(total / pageSizeRef.current))
 
       setLoadError('')
       setNotice('')
@@ -162,6 +166,24 @@ export default function AdminDashboard() {
     }
     if (!opts.silent) setVisitsLoading(false)
   }
+
+  // Sesuaikan ukuran halaman saat lebar melewati batas HP/desktop.
+  useEffect(() => {
+    const onResize = () => {
+      const next = window.innerWidth < 768 ? 10 : 20
+      if (next === pageSizeRef.current) return
+      pageSizeRef.current = next
+      setPageSize(next)
+      if (tab === 'dasbor') {
+        setPage(1)
+        pageRef.current = 1
+        loadVisits(1, { search: searchQueryRef.current })
+      }
+    }
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tab])
 
   // Debounced server-side search
   const performSearch = useCallback(async (q) => {
@@ -213,7 +235,7 @@ export default function AdminDashboard() {
     }, 300)
   }
 
-  const totalPages = Math.max(1, Math.ceil(totalVisits / PAGE_SIZE))
+  const totalPages = Math.max(1, Math.ceil(totalVisits / pageSize))
 
   useEffect(() => {
     if (authLoading) return
@@ -1013,7 +1035,7 @@ export default function AdminDashboard() {
                 notice,
                 totalVisits,
                 page,
-                pageSize: PAGE_SIZE,
+                pageSize,
                 totalPages,
                 onPageChange: handlePageChange,
                 onEdit: openEdit,
