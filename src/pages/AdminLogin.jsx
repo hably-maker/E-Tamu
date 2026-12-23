@@ -53,10 +53,11 @@ export default function AdminLogin() {
 
         <form onSubmit={handleLogin} className="space-y-4">
           <div>
-            <label className="block font-label-md text-label-md text-on-surface mb-1">
+            <label className="block font-label-md text-label-md text-on-surface mb-1" htmlFor="loginEmail">
               Email
             </label>
             <input
+              id="loginEmail"
               type="email"
               required
               value={email}
@@ -66,10 +67,11 @@ export default function AdminLogin() {
             />
           </div>
           <div>
-            <label className="block font-label-md text-label-md text-on-surface mb-1">
+            <label className="block font-label-md text-label-md text-on-surface mb-1" htmlFor="loginPassword">
               Kata Sandi
             </label>
             <input
+              id="loginPassword"
               type="password"
               required
               value={password}

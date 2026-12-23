@@ -1,11 +1,14 @@
 import Icon from '../Icon.jsx'
 import { PURPOSE_OPTIONS } from '../../lib/visitFormat.js'
+import useModalFocus from '../../hooks/useModalFocus.js'
 
 const INPUT =
   'w-full rounded-lg border border-outline-variant bg-surface px-4 py-2.5 text-body-md focus:outline-none focus:ring-2 focus:ring-secondary'
 const LABEL = 'block font-label-md text-label-md text-on-surface mb-1'
 
 export default function EditVisitModal({ form, setForm, employees, onClose, onSave, saving }) {
+  const modalRef = useModalFocus(true, onClose)
+
   return (
     <div
       className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 px-margin-mobile"
@@ -13,7 +16,7 @@ export default function EditVisitModal({ form, setForm, employees, onClose, onSa
       aria-modal="true"
       aria-label="Edit Data Kunjungan"
     >
-      <div className="w-full max-w-lg glass-float rounded-2xl p-6">
+      <div ref={modalRef} className="w-full max-w-lg glass-float rounded-2xl p-6">
         <div className="flex items-center justify-between mb-6">
           <h3 className="font-headline-md text-headline-md text-on-surface">Edit Data Kunjungan</h3>
           <button
@@ -32,24 +35,27 @@ export default function EditVisitModal({ form, setForm, employees, onClose, onSa
           className="space-y-4"
         >
           <div>
-            <label className={LABEL}>Nama Lengkap</label>
+            <label className={LABEL} htmlFor="evFullName">Nama Lengkap</label>
             <input
+              id="evFullName"
               value={form.fullName}
               onChange={(e) => setForm((f) => ({ ...f, fullName: e.target.value }))}
               className={INPUT}
             />
           </div>
           <div>
-            <label className={LABEL}>No. Telepon</label>
+            <label className={LABEL} htmlFor="evPhone">No. Telepon</label>
             <input
+              id="evPhone"
               value={form.phone}
               onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
               className={INPUT}
             />
           </div>
           <div>
-            <label className={LABEL}>Tujuan (Yang Ditemui)</label>
+            <label className={LABEL} htmlFor="evEmployee">Tujuan (Yang Ditemui)</label>
             <select
+              id="evEmployee"
               value={form.employeeId}
               onChange={(e) => setForm((f) => ({ ...f, employeeId: e.target.value }))}
               className={INPUT}
@@ -65,8 +71,9 @@ export default function EditVisitModal({ form, setForm, employees, onClose, onSa
             </select>
           </div>
           <div>
-            <label className={LABEL}>Keperluan</label>
+            <label className={LABEL} htmlFor="evPurpose">Keperluan</label>
             <select
+              id="evPurpose"
               value={form.purpose}
               onChange={(e) => setForm((f) => ({ ...f, purpose: e.target.value }))}
               className={INPUT}
@@ -83,8 +90,9 @@ export default function EditVisitModal({ form, setForm, employees, onClose, onSa
             </select>
           </div>
           <div>
-            <label className={LABEL}>Catatan</label>
+            <label className={LABEL} htmlFor="evRemarks">Catatan</label>
             <textarea
+              id="evRemarks"
               value={form.remarks}
               onChange={(e) => setForm((f) => ({ ...f, remarks: e.target.value }))}
               rows={3}

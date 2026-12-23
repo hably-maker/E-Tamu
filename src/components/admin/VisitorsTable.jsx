@@ -38,6 +38,7 @@ export default function VisitorsTable({
               onChange={(e) => onSearchChange(e.target.value)}
               className="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant/60 rounded-lg font-body-md text-body-md focus:ring-2 focus:ring-secondary/20 outline-none"
               placeholder="Cari pengunjung, telepon, tujuan..."
+              aria-label="Cari pengunjung"
               type="text"
             />
             {searchLoading && (
@@ -62,6 +63,7 @@ export default function VisitorsTable({
               value={filters.employeeFilter}
               onChange={(e) => onFilterChange({ employeeId: e.target.value })}
               className="pl-8 pr-4 py-1.5 bg-surface-container-low border-none rounded-lg font-label-sm text-label-sm outline-none focus:ring-1 focus:ring-secondary cursor-pointer"
+              aria-label="Filter tujuan kunjungan"
             >
               <option value="all">Semua Tujuan</option>
               {employees.map((emp) => (
@@ -77,6 +79,7 @@ export default function VisitorsTable({
               value={filters.dateFilterStart}
               onChange={(e) => onFilterChange({ dateStart: e.target.value })}
               className="px-2 py-1.5 bg-surface-container-low border border-outline-variant rounded-lg font-label-sm text-label-sm outline-none focus:ring-1 focus:ring-secondary"
+              aria-label="Tanggal mulai"
             />
             <span className="text-on-surface-variant text-label-sm">-</span>
             <input
@@ -84,6 +87,7 @@ export default function VisitorsTable({
               value={filters.dateFilterEnd}
               onChange={(e) => onFilterChange({ dateEnd: e.target.value })}
               className="px-2 py-1.5 bg-surface-container-low border border-outline-variant rounded-lg font-label-sm text-label-sm outline-none focus:ring-1 focus:ring-secondary"
+              aria-label="Tanggal akhir"
             />
           </div>
           {hasVisitFilter && (

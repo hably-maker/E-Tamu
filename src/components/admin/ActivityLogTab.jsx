@@ -25,6 +25,7 @@ export default function ActivityLogTab({ logs, logOnlyMine, onToggleOnlyMine, lo
               onChange={(e) => { onSearchChange(e.target.value); setLogPage(1) }}
               className="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant/60 rounded-lg font-body-md text-body-md focus:ring-2 focus:ring-secondary/20 outline-none"
               placeholder="Cari admin, aksi, target..."
+              aria-label="Cari log aktivitas"
               type="text"
             />
             {searchLoading && (

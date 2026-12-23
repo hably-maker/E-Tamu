@@ -10,10 +10,11 @@ export default function ExportToolbar({ exportState, setExportState, onExport, e
     <div className="glass-card rounded-xl p-4 mb-8 shadow-sm">
       <div className="flex flex-col lg:flex-row lg:items-end gap-4 flex-wrap">
         <div>
-          <label className="block font-label-sm text-label-sm text-on-surface-variant mb-1">
+          <label className="block font-label-sm text-label-sm text-on-surface-variant mb-1" htmlFor="exportMode">
             Periode
           </label>
           <select
+            id="exportMode"
             value={exportMode}
             onChange={(e) => setExportState({ ...exportState, exportMode: e.target.value })}
             className="px-4 py-2 bg-surface-container-low border-none rounded-lg font-label-md text-label-md outline-none focus:ring-1 focus:ring-secondary cursor-pointer"
@@ -28,10 +29,11 @@ export default function ExportToolbar({ exportState, setExportState, onExport, e
         {exportMode === 'range' && (
           <div className="flex gap-2 items-end">
             <div>
-              <label className="block font-label-sm text-label-sm text-on-surface-variant mb-1">
+              <label className="block font-label-sm text-label-sm text-on-surface-variant mb-1" htmlFor="exportStart">
                 Dari
               </label>
               <input
+                id="exportStart"
                 type="date"
                 value={rangeStart}
                 onChange={(e) => setExportState({ ...exportState, rangeStart: e.target.value })}
@@ -39,10 +41,11 @@ export default function ExportToolbar({ exportState, setExportState, onExport, e
               />
             </div>
             <div>
-              <label className="block font-label-sm text-label-sm text-on-surface-variant mb-1">
+              <label className="block font-label-sm text-label-sm text-on-surface-variant mb-1" htmlFor="exportEnd">
                 Sampai
               </label>
               <input
+                id="exportEnd"
                 type="date"
                 value={rangeEnd}
                 onChange={(e) => setExportState({ ...exportState, rangeEnd: e.target.value })}
@@ -54,10 +57,11 @@ export default function ExportToolbar({ exportState, setExportState, onExport, e
 
         {exportMode === 'month' && (
           <div>
-            <label className="block font-label-sm text-label-sm text-on-surface-variant mb-1">
+            <label className="block font-label-sm text-label-sm text-on-surface-variant mb-1" htmlFor="exportMonth">
               Bulan
             </label>
             <input
+              id="exportMonth"
               type="month"
               value={exportMonth}
               onChange={(e) => setExportState({ ...exportState, exportMonth: e.target.value })}
@@ -68,10 +72,11 @@ export default function ExportToolbar({ exportState, setExportState, onExport, e
 
         {exportMode === 'year' && (
           <div>
-            <label className="block font-label-sm text-label-sm text-on-surface-variant mb-1">
+            <label className="block font-label-sm text-label-sm text-on-surface-variant mb-1" htmlFor="exportYear">
               Tahun
             </label>
             <input
+              id="exportYear"
               type="number"
               min="2000"
               max="2100"

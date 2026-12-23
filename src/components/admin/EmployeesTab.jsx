@@ -45,10 +45,11 @@ export default function EmployeesTab({
         <h4 className="font-headline-md text-headline-md text-on-surface mb-4">Tambah Pegawai</h4>
         <form onSubmit={onAdd} className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
           <div>
-            <label className="block font-label-md text-label-md text-on-surface mb-1">
+            <label className="block font-label-md text-label-md text-on-surface mb-1" htmlFor="empFullName">
               Nama Lengkap
             </label>
             <input
+              id="empFullName"
               value={empForm.fullName}
               onChange={(e) => setEmpForm((f) => ({ ...f, fullName: e.target.value }))}
               className={INPUT}
@@ -56,8 +57,9 @@ export default function EmployeesTab({
             />
           </div>
           <div>
-            <label className="block font-label-md text-label-md text-on-surface mb-1">Pangkat</label>
+            <label className="block font-label-md text-label-md text-on-surface mb-1" htmlFor="empRank">Pangkat</label>
             <input
+              id="empRank"
               value={empForm.rank}
               onChange={(e) => setEmpForm((f) => ({ ...f, rank: e.target.value }))}
               className={INPUT}
@@ -65,8 +67,9 @@ export default function EmployeesTab({
             />
           </div>
           <div>
-            <label className="block font-label-md text-label-md text-on-surface mb-1">Jabatan</label>
+            <label className="block font-label-md text-label-md text-on-surface mb-1" htmlFor="empPosition">Jabatan</label>
             <input
+              id="empPosition"
               value={empForm.position}
               onChange={(e) => setEmpForm((f) => ({ ...f, position: e.target.value }))}
               className={INPUT}
@@ -102,6 +105,7 @@ export default function EmployeesTab({
               onChange={(e) => { onSearchChange(e.target.value); setEmpPage(1) }}
               className="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant/60 rounded-lg font-body-md text-body-md focus:ring-2 focus:ring-secondary/20 outline-none"
               placeholder="Cari nama, pangkat, jabatan..."
+              aria-label="Cari pegawai"
               type="text"
             />
             {searchLoading && (

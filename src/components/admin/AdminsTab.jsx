@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import Icon from '../Icon.jsx'
+import useModalFocus from '../../hooks/useModalFocus.js'
 
 const INPUT =
   'w-full rounded-lg border border-outline-variant bg-surface px-4 py-2.5 text-body-md focus:outline-none focus:ring-2 focus:ring-secondary'
@@ -7,10 +8,11 @@ const TH = 'px-6 py-4 font-label-sm text-label-sm text-secondary uppercase track
 
 function ResetPasswordDialog({ target, onClose, onSubmit, saving, error }) {
   const [password, setPassword] = useState('')
+  const modalRef = useModalFocus(true, onClose)
 
   return (
     <div className="fixed inset-0 z-[200] bg-black/40 flex items-center justify-center p-4">
-      <div className="glass-float rounded-2xl w-full max-w-md p-md md:p-lg">
+      <div ref={modalRef} className="glass-float rounded-2xl w-full max-w-md p-md md:p-lg">
         <h4 className="font-headline-md text-headline-md text-on-surface mb-base">
           Reset Kata Sandi
         </h4>
@@ -106,10 +108,11 @@ export default function AdminsTab({
         <h4 className="font-headline-md text-headline-md text-on-surface mb-4">Tambah Admin Baru</h4>
         <form onSubmit={onAdd} className="grid grid-cols-1 md:grid-cols-3 gap-4" autoComplete="off">
           <div>
-            <label className="block font-label-md text-label-md text-on-surface mb-1">
+            <label className="block font-label-md text-label-md text-on-surface mb-1" htmlFor="adminFullName">
               Nama Lengkap
             </label>
             <input
+              id="adminFullName"
               value={adminForm.fullName}
               onChange={(e) => setAdminForm((f) => ({ ...f, fullName: e.target.value }))}
               className={INPUT}
@@ -120,8 +123,9 @@ export default function AdminsTab({
             />
           </div>
           <div>
-            <label className="block font-label-md text-label-md text-on-surface mb-1">Email</label>
+            <label className="block font-label-md text-label-md text-on-surface mb-1" htmlFor="adminEmail">Email</label>
             <input
+              id="adminEmail"
               type="email"
               value={adminForm.email}
               onChange={(e) => setAdminForm((f) => ({ ...f, email: e.target.value }))}
@@ -133,8 +137,9 @@ export default function AdminsTab({
             />
           </div>
           <div>
-            <label className="block font-label-md text-label-md text-on-surface mb-1">Kata Sandi</label>
+            <label className="block font-label-md text-label-md text-on-surface mb-1" htmlFor="adminPassword">Kata Sandi</label>
             <input
+              id="adminPassword"
               type="password"
               value={adminForm.password}
               onChange={(e) => setAdminForm((f) => ({ ...f, password: e.target.value }))}
@@ -174,6 +179,7 @@ export default function AdminsTab({
               onChange={(e) => onSearchChange(e.target.value)}
               className="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant/60 rounded-lg font-body-md text-body-md focus:ring-2 focus:ring-secondary/20 outline-none"
               placeholder="Cari nama, email, peran..."
+              aria-label="Cari admin"
               type="text"
             />
             {searchLoading && (
