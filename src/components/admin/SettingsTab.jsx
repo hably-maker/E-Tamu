@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { supabase } from '../../lib/supabase.js'
 import Icon from '../Icon.jsx'
+import { showToast } from '../FeedbackHost.jsx'
 
 function storagePathFromUrl(url) {
   if (!url) return null
@@ -31,13 +32,13 @@ function ImageField({ label, value, onUpload, previewClass, previewStyle, enable
     const file = e.target.files?.[0]
     if (!file) return
     if (!file.type.startsWith('image/')) {
-      alert('File harus berupa gambar.')
+      showToast('File harus berupa gambar.', 'error')
       e.target.value = ''
       return
     }
     const MAX = 5 * 1024 * 1024
     if (file.size > MAX) {
-      alert('Ukuran maksimal 5 MB.')
+      showToast('Ukuran maksimal 5 MB.', 'error')
       e.target.value = ''
       return
     }
@@ -69,7 +70,7 @@ function ImageField({ label, value, onUpload, previewClass, previewStyle, enable
         setPreviewUrl('')
       }
     } catch (err) {
-      alert(err.message || 'Gagal mengunggah gambar.')
+      showToast(err.message || 'Gagal mengunggah gambar.', 'error')
     } finally {
       setBusy(false)
     }

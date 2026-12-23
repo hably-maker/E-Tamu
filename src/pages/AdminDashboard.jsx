@@ -14,6 +14,7 @@ import ActivityLogTab from '../components/admin/ActivityLogTab.jsx'
 import SettingsTab from '../components/admin/SettingsTab.jsx'
 import EditVisitModal from '../components/admin/EditVisitModal.jsx'
 import EditEmployeeModal from '../components/admin/EditEmployeeModal.jsx'
+import FeedbackHost, { showToast, showConfirm } from '../components/FeedbackHost.jsx'
 
 // Kunci tanggal lokal (YYYY-MM-DD) untuk pencocokan agregasi per hari
 function toDateKey(date) {
@@ -319,9 +320,9 @@ export default function AdminDashboard() {
         detail: 'Memperbarui logo/background/favicon/posisi tampilan'
       })
       reload()
-      alert('Pengaturan berhasil disimpan.')
+      showToast('Pengaturan berhasil disimpan.')
     } catch (err) {
-      alert(err.message || 'Gagal menyimpan pengaturan.')
+      showToast(err.message || 'Gagal menyimpan pengaturan.', 'error')
     } finally {
       setSavingSettings(false)
     }
@@ -478,7 +479,7 @@ export default function AdminDashboard() {
 
   const updateEmployee = async () => {
     if (!empEditForm.fullName.trim()) {
-      alert('Nama pegawai wajib diisi.')
+      showToast('Nama pegawai wajib diisi.', 'error')
       return
     }
     try {
@@ -502,12 +503,12 @@ export default function AdminDashboard() {
       closeEditEmp()
       loadEmployees()
     } catch (err) {
-      alert(err.message || 'Gagal menyimpan perubahan.')
+      showToast(err.message || 'Gagal menyimpan perubahan.', 'error')
     }
   }
 
   const deleteEmployee = async (id) => {
-    if (!confirm('Yakin ingin menghapus pegawai ini?')) return
+    if (!(await showConfirm({ title: 'Hapus Pegawai', message: 'Yakin ingin menghapus pegawai ini? Tindakan ini tidak dapat dibatalkan.', confirmText: 'Hapus', danger: true }))) return
     const target = employees.find((e) => e.id === id)
     try {
       const { error } = await supabase.from('employees').delete().eq('id', id)
@@ -522,7 +523,7 @@ export default function AdminDashboard() {
       })
       loadEmployees()
     } catch (err) {
-      alert(err.message || 'Gagal menghapus pegawai.')
+      showToast(err.message || 'Gagal menghapus pegawai.', 'error')
     }
   }
 
@@ -546,7 +547,7 @@ export default function AdminDashboard() {
       if (e1 || e2) throw e1 || e2
       loadEmployees()
     } catch (err) {
-      alert(err.message || 'Gagal mengubah urutan.')
+      showToast(err.message || 'Gagal mengubah urutan.', 'error')
     }
   }
 
@@ -617,7 +618,7 @@ export default function AdminDashboard() {
       })
       loadAdmins()
     } catch (err) {
-      alert(err.message || 'Gagal mengubah peran.')
+      showToast(err.message || 'Gagal mengubah peran.', 'error')
     }
   }
 
@@ -755,14 +756,14 @@ export default function AdminDashboard() {
         detail: `Tujuan: ${editForm.employeeId ? employees.find((e) => e.id === editForm.employeeId)?.full_name || 'Lobi' : 'Lobi'}, Keperluan: ${editForm.purpose}`
       })
     } catch (err) {
-      alert(err.message || 'Gagal menyimpan perubahan.')
+      showToast(err.message || 'Gagal menyimpan perubahan.', 'error')
     } finally {
       setSaving(false)
     }
   }
 
   const handleDelete = async (id) => {
-    if (!confirm('Yakin ingin menghapus data kunjungan ini?')) return
+    if (!(await showConfirm({ title: 'Hapus Kunjungan', message: 'Yakin ingin menghapus data kunjungan ini? Tindakan ini tidak dapat dibatalkan.', confirmText: 'Hapus', danger: true }))) return
     const target = visits.find((v) => v.id === id)
     setDeletingId(id)
     try {
@@ -780,7 +781,7 @@ export default function AdminDashboard() {
         targetName: target?.visitors?.full_name || '-'
       })
     } catch (err) {
-      alert(err.message || 'Gagal menghapus data.')
+      showToast(err.message || 'Gagal menghapus data.', 'error')
     } finally {
       setDeletingId(null)
     }
@@ -882,7 +883,7 @@ export default function AdminDashboard() {
       else if (type === 'excel') await exportExcel(rows, `kunjungan-${stamp}`)
       else if (type === 'pdf') await exportPDF(rows, `kunjungan-${stamp}`)
     } catch (err) {
-      alert(err.message || 'Gagal mengekspor data.')
+      showToast(err.message || 'Gagal mengekspor data.', 'error')
     } finally {
       setExporting(false)
     }
@@ -982,6 +983,7 @@ export default function AdminDashboard() {
 
   return (
     <div className="admin-canvas text-on-surface h-screen flex overflow-hidden">
+      <FeedbackHost />
       {sidebarOpen && (
         <div
           className="fixed inset-0 z-40 bg-black/40 lg:hidden"

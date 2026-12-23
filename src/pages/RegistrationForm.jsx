@@ -263,7 +263,7 @@ export default function RegistrationForm() {
                 </div>
                 <div className="field-grid grid grid-cols-1 md:grid-cols-2 gap-3">
                   <div className="field-box space-y-1.5 rounded-xl bg-white/55 border border-white/80 px-3 py-3 shadow-[0_4px_12px_rgba(74,57,48,0.05)]">
-                    <label className="font-label-md text-base font-semibold text-on-surface" htmlFor="fullName">Nama Lengkap</label>
+                    <label className="font-label-md text-base font-semibold text-on-surface" htmlFor="fullName">Nama Lengkap <span className="text-error" aria-hidden="true">*</span></label>
                     <div className="relative">
                       <Icon name="person" className="absolute left-3 top-1/2 -translate-y-1/2 text-secondary/70 text-[22px]" />
                       <input
@@ -280,7 +280,7 @@ export default function RegistrationForm() {
                   </div>
 
                   <div className="field-box space-y-1.5 rounded-xl bg-white/55 border border-white/80 px-3 py-3 shadow-[0_4px_12px_rgba(74,57,48,0.05)]">
-                    <label className="font-label-md text-base font-semibold text-on-surface" htmlFor="phoneNumber">Nomor Telepon</label>
+                    <label className="font-label-md text-base font-semibold text-on-surface" htmlFor="phoneNumber">Nomor Telepon <span className="text-error" aria-hidden="true">*</span></label>
                     <div className="relative">
                       <Icon name="phone_iphone" className="absolute left-3 top-1/2 -translate-y-1/2 text-secondary/70 text-[22px]" />
                       <input
@@ -299,7 +299,7 @@ export default function RegistrationForm() {
 
                 <div className="field-grid grid grid-cols-1 md:grid-cols-2 gap-3">
                   <div className="field-box space-y-1.5 rounded-xl bg-white/55 border border-white/80 px-3 py-3 shadow-[0_4px_12px_rgba(74,57,48,0.05)]" ref={destRef}>
-                    <label className="font-label-md text-base font-semibold text-on-surface" htmlFor="destInput">Tujuan (Yang Ditemui)</label>
+                    <label className="font-label-md text-base font-semibold text-on-surface" htmlFor="destInput">Tujuan (Yang Ditemui) <span className="text-error" aria-hidden="true">*</span></label>
                     <div className="relative">
                       <Icon name="badge" className="absolute left-3 top-1/2 -translate-y-1/2 text-secondary/70 text-[22px]" />
                       <input
@@ -364,7 +364,7 @@ export default function RegistrationForm() {
                   </div>
 
                   <div className="field-box space-y-1.5 rounded-xl bg-white/55 border border-white/80 px-3 py-3 shadow-[0_4px_12px_rgba(74,57,48,0.05)]">
-                    <label className="font-label-md text-base font-semibold text-on-surface" htmlFor="purpose">Keperluan</label>
+                    <label className="font-label-md text-base font-semibold text-on-surface" htmlFor="purpose">Keperluan <span className="text-error" aria-hidden="true">*</span></label>
                     <div className="relative">
                       <Icon name="business_center" className="absolute left-3 top-1/2 -translate-y-1/2 text-secondary/70 text-[22px]" />
                       <select
