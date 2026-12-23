@@ -209,6 +209,26 @@ body {
 }
 .toast-in { animation: toastIn 200ms ease-out both; }
 
+/* Scroll reveal: muncul saat masuk viewport (slide) atau fade saja */
+.reveal-in {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 480ms ease,
+    transform 480ms cubic-bezier(.2,.8,.2,1);
+}
+.reveal-in.is-visible {
+  opacity: 1;
+  transform: none;
+}
+.reveal-fade {
+  opacity: 0;
+  transition: opacity 380ms ease;
+}
+.reveal-fade.is-visible {
+  opacity: 1;
+}
+
 /* Beranda: rapikan kartu hero pada notebook dengan tinggi layar pendek */
 @media (min-width: 768px) and (max-height: 820px) {
   .hero-section .hero-card {
@@ -417,9 +437,12 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tilt-card, .lift-card, .scene-3d .layer-3d, .floating-orb, .reveal-up, .reveal-stagger > *, .toast-in {
+  .tilt-card, .lift-card, .scene-3d .layer-3d, .floating-orb, .reveal-up, .reveal-stagger > *, .toast-in, .reveal-in, .reveal-fade {
     transition: none !important;
     animation: none !important;
     transform: none !important;
+  }
+  .reveal-in, .reveal-fade {
+    opacity: 1 !important;
   }
 }

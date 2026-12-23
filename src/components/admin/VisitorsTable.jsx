@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Icon from '../Icon.jsx'
+import Reveal from '../Reveal.jsx'
 import { purposeLabel, formatTime, formatDate } from '../../lib/visitFormat.js'
 
 const TH = 'px-6 py-4 font-label-sm text-label-sm text-secondary uppercase tracking-widest'
@@ -188,7 +189,7 @@ export default function VisitorsTable({
               </tr>
             )}
             {visits.map((v, i) => (
-              <tr key={v.id} className="visits-row">
+              <Reveal as="tr" key={v.id} className="visits-row" variant="fade">
                 <td className="px-6 py-4 font-body-md text-body-md text-on-surface-variant tabular-nums">
                   {totalVisits - ((page - 1) * pageSize + i)}
                 </td>
@@ -258,7 +259,7 @@ export default function VisitorsTable({
                     </button>
                   </div>
                 </td>
-              </tr>
+              </Reveal>
             ))}
           </tbody>
         </table>
@@ -276,7 +277,7 @@ export default function VisitorsTable({
           </div>
         )}
         {visits.map((v, i) => (
-          <div key={v.id} className="p-4">
+          <Reveal key={v.id} className="p-4" delay={(i % 8) * 40}>
             <div className="flex items-start">
               <div className="min-w-0 flex-1">
                 <div className="flex items-start justify-between gap-2">
@@ -333,7 +334,7 @@ export default function VisitorsTable({
                 </div>
               </div>
             </div>
-          </div>
+          </Reveal>
         ))}
       </div>
 
