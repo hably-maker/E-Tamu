@@ -1009,7 +1009,7 @@ export default function AdminDashboard() {
           onOpenProfile={() => navigate('/admin/profile')}
         />
 
-        <main className="pt-20 pb-12 px-6 lg:px-margin-desktop min-h-screen overflow-y-auto flex-1">
+        <main className="pt-20 pb-12 px-6 lg:px-8 min-h-screen overflow-y-auto flex-1">
           {tab === 'dasbor' && (
             <DashboardTab
               summary={summary}
