@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Icon from '../Icon.jsx'
-import { purposeLabel, formatTime, formatDate, initials } from '../../lib/visitFormat.js'
+import { purposeLabel, formatTime, formatDate } from '../../lib/visitFormat.js'
 
 const TH = 'px-6 py-4 font-label-sm text-label-sm text-secondary uppercase tracking-widest'
 
@@ -193,18 +193,15 @@ export default function VisitorsTable({
                   {totalVisits - ((page - 1) * pageSize + i)}
                 </td>
                 <td className="px-6 py-4">
-                  <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center font-bold text-secondary">
-                      {initials(v.visitors?.full_name || '?')}
-                    </div>
-                    <div>
-                      <p className="font-label-md text-label-md font-bold text-on-surface">
-                        {v.visitors?.full_name}
-                      </p>
+                  <div>
+                    <p className="font-label-md text-label-md font-bold text-on-surface">
+                      {v.visitors?.full_name}
+                    </p>
+                    {v.visitors?.organization && (
                       <p className="text-[12px] text-on-surface-variant">
-                        {v.visitors?.organization || '-'}
+                        {v.visitors.organization}
                       </p>
-                    </div>
+                    )}
                   </div>
                 </td>
                 <td className="px-6 py-4 font-body-md text-body-md text-on-surface-variant">
@@ -280,19 +277,18 @@ export default function VisitorsTable({
         )}
         {visits.map((v, i) => (
           <div key={v.id} className="p-4">
-            <div className="flex items-start gap-3">
-              <div className="w-9 h-9 rounded-full bg-surface-container-highest flex items-center justify-center font-bold text-secondary shrink-0">
-                {initials(v.visitors?.full_name || '?')}
-              </div>
+            <div className="flex items-start">
               <div className="min-w-0 flex-1">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <p className="font-label-md text-label-md font-bold text-on-surface truncate">
                       {v.visitors?.full_name || '-'}
                     </p>
-                    <p className="text-[12px] text-on-surface-variant truncate">
-                      {v.visitors?.organization || v.visitors?.phone || '-'}
-                    </p>
+                    {(v.visitors?.organization || v.visitors?.phone) && (
+                      <p className="text-[12px] text-on-surface-variant truncate">
+                        {v.visitors.organization || v.visitors.phone}
+                      </p>
+                    )}
                   </div>
                   <span className="shrink-0 text-[12px] font-semibold text-on-surface-variant tabular-nums">
                     No. {totalVisits - ((page - 1) * pageSize + i)}
