@@ -274,10 +274,28 @@ export default function VisitorsTable({
                     <span className="text-on-surface">{purposeLabel(v.purpose)}</span>
                   </div>
                   {v.remarks && (
-                    <div className="flex gap-1.5">
-                      <span className="text-on-surface-variant/70 shrink-0">Catatan:</span>
-                      <span className="text-on-surface truncate">{v.remarks}</span>
-                    </div>
+                    v.remarks.length > 60 ? (
+                      <details className="group mt-0.5">
+                        <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                          <span className="flex items-start gap-1.5 group-open:hidden">
+                            <span className="text-on-surface-variant/70 shrink-0">Catatan:</span>
+                            <span className="text-on-surface line-clamp-2 flex-1 break-words">{v.remarks}</span>
+                          </span>
+                          <span className="text-secondary text-[12px] font-medium mt-0.5 inline-block group-open:hidden">
+                            Selengkapnya
+                          </span>
+                          <span className="text-secondary text-[12px] font-medium inline-block hidden group-open:inline">
+                            Tutup catatan
+                          </span>
+                        </summary>
+                        <p className="mt-1 text-[13px] text-on-surface whitespace-pre-wrap break-words">{v.remarks}</p>
+                      </details>
+                    ) : (
+                      <div className="flex gap-1.5">
+                        <span className="text-on-surface-variant/70 shrink-0">Catatan:</span>
+                        <span className="text-on-surface break-words">{v.remarks}</span>
+                      </div>
+                    )
                   )}
                 </div>
 
