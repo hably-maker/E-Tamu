@@ -1,9 +1,46 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Icon from '../Icon.jsx'
 import { purposeLabel, formatTime, formatDate, initials } from '../../lib/visitFormat.js'
 
 const TH = 'px-6 py-4 font-label-sm text-label-sm text-secondary uppercase tracking-widest'
+
+// Catatan pada kartu HP: pratinjau 1 baris; "Selengkapnya" hanya muncul
+// bila teks benar-benar lebih dari 1 baris (dideteksi dari tinggi render).
+function MobileRemark({ text }) {
+  const [expanded, setExpanded] = useState(false)
+  const [overflow, setOverflow] = useState(false)
+  const textRef = useRef(null)
+
+  useEffect(() => {
+    const el = textRef.current
+    if (!el || expanded) return
+    const check = () => setOverflow(el.scrollHeight > el.clientHeight + 1)
+    check()
+  }, [text, expanded])
+
+  return (
+    <div className="flex items-start gap-1.5">
+      <span className="text-on-surface-variant/70 shrink-0">Catatan:</span>
+      <span
+        ref={textRef}
+        className={`text-on-surface flex-1 break-words ${expanded ? '' : 'line-clamp-1'}`}
+      >
+        {text}
+      </span>
+      {overflow && (
+        <button
+          type="button"
+          onClick={() => setExpanded((v) => !v)}
+          aria-expanded={expanded}
+          className="shrink-0 text-secondary text-[12px] font-medium underline"
+        >
+          {expanded ? 'Tutup' : 'Selengkapnya'}
+        </button>
+      )}
+    </div>
+  )
+}
 
 export default function VisitorsTable({
   visits,
@@ -273,30 +310,7 @@ export default function VisitorsTable({
                     <span className="text-on-surface-variant/70 shrink-0">Keperluan:</span>
                     <span className="text-on-surface">{purposeLabel(v.purpose)}</span>
                   </div>
-                  {v.remarks && (
-                    v.remarks.length > 60 ? (
-                      <details className="group mt-0.5">
-                        <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-                          <span className="flex items-start gap-1.5 group-open:hidden">
-                            <span className="text-on-surface-variant/70 shrink-0">Catatan:</span>
-                            <span className="text-on-surface line-clamp-2 flex-1 break-words">{v.remarks}</span>
-                          </span>
-                          <span className="text-secondary text-[12px] font-medium mt-0.5 inline-block group-open:hidden">
-                            Selengkapnya
-                          </span>
-                          <span className="text-secondary text-[12px] font-medium inline-block hidden group-open:inline">
-                            Tutup catatan
-                          </span>
-                        </summary>
-                        <p className="mt-1 text-[13px] text-on-surface whitespace-pre-wrap break-words">{v.remarks}</p>
-                      </details>
-                    ) : (
-                      <div className="flex gap-1.5">
-                        <span className="text-on-surface-variant/70 shrink-0">Catatan:</span>
-                        <span className="text-on-surface break-words">{v.remarks}</span>
-                      </div>
-                    )
-                  )}
+                  {v.remarks && <MobileRemark text={v.remarks} />}
                 </div>
 
                 <div className="mt-2 flex items-center justify-between gap-2">
