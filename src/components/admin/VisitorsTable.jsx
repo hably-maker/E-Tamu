@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Icon from '../Icon.jsx'
 import { purposeLabel, formatTime, formatDate, initials } from '../../lib/visitFormat.js'
@@ -26,34 +27,55 @@ export default function VisitorsTable({
   onSearchChange,
   searchLoading
 }) {
+  const [filtersOpen, setFiltersOpen] = useState(false)
+
   return (
     <div className="glass-card rounded-xl overflow-hidden shadow-sm">
       <div className="px-6 py-4 border-b border-outline-variant flex flex-col gap-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <h4 className="font-headline-md text-headline-md text-on-surface">Pengunjung Terbaru</h4>
-          <div className="relative w-full sm:w-80">
-            <Icon name="search" className="absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]" />
-            <input
-              value={query || ''}
-              onChange={(e) => onSearchChange(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant/60 rounded-lg font-body-md text-body-md focus:ring-2 focus:ring-secondary/20 outline-none"
-              placeholder="Cari pengunjung, telepon, tujuan..."
-              aria-label="Cari pengunjung"
-              type="text"
-            />
-            {searchLoading && (
-              <div className="absolute right-3 top-1/2 -translate-y-1/2">
-                <div className="w-4 h-4 border-2 border-secondary border-t-transparent rounded-full animate-spin" />
-              </div>
-            )}
+          <div className="flex items-center gap-2 w-full sm:w-80">
+            <div className="relative flex-1">
+              <Icon name="search" className="absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]" />
+              <input
+                value={query || ''}
+                onChange={(e) => onSearchChange(e.target.value)}
+                className="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant/60 rounded-lg font-body-md text-body-md focus:ring-2 focus:ring-secondary/20 outline-none"
+                placeholder="Cari pengunjung, telepon, tujuan..."
+                aria-label="Cari pengunjung"
+                type="text"
+              />
+              {searchLoading && (
+                <div className="absolute right-3 top-1/2 -translate-y-1/2">
+                  <div className="w-4 h-4 border-2 border-secondary border-t-transparent rounded-full animate-spin" />
+                </div>
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={() => setFiltersOpen((o) => !o)}
+              aria-expanded={filtersOpen}
+              aria-controls="visit-filters"
+              className={`sm:hidden shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border font-label-sm transition-all ${
+                hasVisitFilter
+                  ? 'border-secondary text-secondary'
+                  : 'border-outline-variant text-on-surface-variant hover:bg-surface-container-high'
+              }`}
+            >
+              <Icon name="filter_list" className="text-[18px]" />
+              Filter
+            </button>
           </div>
         </div>
-        <div className="flex gap-2 items-center flex-wrap">
-          {notice && (
-            <span className="font-label-sm text-label-sm text-on-error-container bg-error-container px-3 py-1.5 rounded-lg">
-              {notice}
-            </span>
-          )}
+        {notice && (
+          <span className="font-label-sm text-label-sm text-on-error-container bg-error-container px-3 py-1.5 rounded-lg inline-block">
+            {notice}
+          </span>
+        )}
+        <div
+          id="visit-filters"
+          className={`${filtersOpen ? 'flex' : 'hidden'} sm:flex gap-2 items-center flex-wrap`}
+        >
           <div className="relative">
             <Icon
               name="filter_list"
