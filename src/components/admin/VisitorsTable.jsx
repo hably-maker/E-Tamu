@@ -161,8 +161,8 @@ export default function VisitorsTable({
       </div>
 
       <div className="hidden md:block overflow-x-auto">
-        <table className="w-full text-left border-collapse">
-          <thead className="bg-surface-container-low">
+        <table className="visits-table w-full text-left">
+          <thead>
             <tr>
               <th className={`${TH} w-14`}>No</th>
               <th className={TH}>Nama Pengunjung</th>
@@ -175,7 +175,7 @@ export default function VisitorsTable({
               <th className={`${TH} text-right`}>Aksi</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-outline-variant/50">
+          <tbody>
             {visits.length === 0 && (
               <tr>
                 <td colSpan={9} className="px-6 py-8 text-center text-on-surface-variant">
@@ -188,7 +188,7 @@ export default function VisitorsTable({
               </tr>
             )}
             {visits.map((v, i) => (
-              <tr key={v.id} className="hover:bg-surface-container-low transition-colors">
+              <tr key={v.id} className="visits-row">
                 <td className="px-6 py-4 font-body-md text-body-md text-on-surface-variant tabular-nums">
                   {totalVisits - ((page - 1) * pageSize + i)}
                 </td>
